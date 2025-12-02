@@ -42,5 +42,4 @@ Note:
 
 ### Documentation
 For more detail, please see:
-- [OpenSSO Documentation](https://opensso.nanowebdev.eu.org)
 - [Template Documentation](https://www.creative-tim.com/learning-lab/bootstrap/overview/argon-dashboard).
