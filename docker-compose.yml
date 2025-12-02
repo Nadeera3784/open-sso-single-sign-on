@@ -1,0 +1,21 @@
+version: '3.8'
+
+services:
+  app:
+    container_name: opensso
+    build: .
+    volumes:
+      - .:/srv/opensso
+      - opensso-node_modules:/srv/opensso/node_modules
+    ports:
+      - "3000:3000"
+      # - "3001:3000"
+      # - "3002:3000"
+      # - "3003:3000"
+    command: npm start
+    restart: unless-stopped
+    # deploy:
+    #   replicas: 3
+
+volumes:
+  opensso-node_modules:

@@ -1,0 +1,866 @@
+<% layout('_layout_profile.html') %>
+  <div class="main-content position-relative max-height-vh-100 h-100">
+    <%~ include('_navbar_profile.html', it) %>
+
+    <div class="card shadow-lg mx-4 card-profile-bottom">
+      <div class="card-body p-3">
+        <div class="row gx-4">
+          <div class="col-auto">
+            <div class="avatar avatar-xl position-relative">
+              <img id="mp-profil-pic" src="<%=it.baseAssetsUrl%>/assets/inverse/img/default-user.png" alt="profile_image" class="w-100 border-radius-lg shadow-sm">
+            </div>
+          </div>
+          <div class="col-auto my-auto">
+            <div class="h-100">
+              <h5 class="mb-1">
+                <span id="mp-display-name">User</span>
+              </h5>
+              <p class="mb-0 font-weight-bold text-sm">
+                <span id="mp-display-email">...</span>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="container-fluid py-4">
+      <div class="row">
+        <div id="message"></div>
+        <div class="col-md-8">
+          <div class="card">
+            <div class="card-header pb-0">
+              <div class="d-flex align-items-center">
+                <p class="mb-0">My Profile</p>
+                <span id="mp-role" class="badge bg-gradient-success ms-auto">Member</span>
+              </div>
+            </div>
+            <div class="card-body">
+              <p class="text-uppercase text-sm">User Information</p>
+              <div class="row">
+                <div class="col-md-6">
+                  <div class="form-group">
+                    <label for="mp-username" class="form-control-label">Username</label>
+                    <input id="mp-username" class="form-control" type="text" value="" readonly>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="form-group">
+                    <label for="mp-email" class="form-control-label">Email address</label>
+                    <input id="mp-email" class="form-control" type="email" placeholder="your.email@example.com">
+                    <small class="invalid-feedback" id="mp-email-error"></small>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="form-group">
+                    <label for="mp-fullname" class="form-control-label">Fullname</label>
+                    <input id="mp-fullname" class="form-control" type="text" placeholder="your fullname">
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="form-group">
+                    <label for="mp-phone" class="form-control-label">Phone</label>
+                    <input id="mp-phone" class="form-control" type="text" placeholder="+620819xxxx">
+                  </div>
+                </div>
+              </div>
+              <div id="table-security"></div>
+              <hr class="horizontal dark">
+              <p class="text-uppercase text-sm">Contact Information</p>
+              <div class="row">
+                <div class="col-md-12">
+                  <div class="form-group">
+                    <label for="mp-address" class="form-control-label">Address</label>
+                    <input id="mp-address" class="form-control" type="text" placeholder="your address here...">
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <label for="mp-city" class="form-control-label">City</label>
+                    <input id="mp-city" class="form-control" type="text" placeholder="city name...">
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <label for="mp-country" class="form-control-label">Country</label>
+                    <input id="mp-country" class="form-control" type="text" placeholder="country name...">
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="form-group">
+                    <label for="mp-postal-code" class="form-control-label">Postal code</label>
+                    <input id="mp-postal-code" class="form-control" type="number" placeholder="000000">
+                  </div>
+                </div>
+              </div>
+              <hr class="horizontal dark">
+              <p class="text-uppercase text-sm">About me</p>
+              <div class="row">
+                <div class="col-md-12">
+                  <div class="form-group">
+                    <label for="example-text-input" class="form-control-label">About me</label>
+                    <textarea id="mp-about-me" rows="3" class="form-control" type="text" placeholder="Describe about yourself here..."></textarea>
+                  </div>
+                </div>
+              </div>
+              <hr>
+              <div class="row text-center">
+                <div class="col-md-6">
+                  <button onclick="submitUpdate(this)" class="btn btn-sm btn-outline-success">Update Profile</button>
+                </div>
+                <div class="col-md-6">
+                  <button onclick="submitSuspend(this)" class="btn btn-sm btn-outline-danger">Delete Account</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card card-profile">
+            <img src="<%=it.baseAssetsUrl%>/assets/inverse/img/bg-profile-dark.jpg" alt="Image placeholder" class="card-img-top">
+            <div class="row justify-content-center">
+              <div class="col-4 col-lg-4 order-lg-2">
+                <div class="mt-n4 mt-lg-n6 mb-4 mb-lg-0">
+                  <a href="javascript:;">
+                    <img id="badge-profil-pic" width="200px" height="200px" src="<%=it.baseAssetsUrl%>/assets/inverse/img/default-user.png" class="rounded-circle img-fluid border border-2 border-white">
+                  </a>
+                </div>
+              </div>
+            </div>
+            <div class="card-body pt-0">
+              <div class="text-center mt-4">
+                <h5>
+                  <span id="badge-name"></span><br>
+                  <span id="badge-phone" class="font-weight-light text-sm"></span>
+                </h5>
+                <div class="h6 font-weight-300">
+                  <i class="ni location_pin mr-2"></i><span id="badge-location"></span>
+                </div>
+                <hr>
+                <div>
+                  <i class="ni education_hat mr-2"></i><span id="badge-about"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <%~ include('_footer.html', it) %>
+    </div>
+  </div>
+
+  <!-- Modal 2FA Email -->
+  <div class="modal fade" id="modal2FAEmail" tabindex="-1" aria-labelledby="2fa-email-label" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <i class="fa fa-user-lock me-2"></i><h5 class="modal-title" id="2fa-email-label">Edit 2FA Email</h5>
+          <button type="button" class="btn-close bg-secondary" style="margin:-0.5rem -0.5rem 0.5rem auto;" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div id="2fa-email-message"></div>
+          <div id="register-2fa-email">
+            <div class="d-grid gap-2">
+              <button onclick="register2FAEmail(this)" type="button" class="btn btn-fill btn-primary">Register</button>
+            </div>
+          </div>
+          <div id="activate-2fa-email" style="display:none">
+            <div class="form-group">
+              <label for="email-otp">OTP Code</label>
+              <div id="email-otp" class="d-flex" style="justify-content: space-between;">
+                <input type="tel" maxlength="1" class="form-control" autocomplete="off" style="text-align: center;font-size: 1.5rem;width: 3rem;margin: 0 0.2rem;" />
+                <input type="tel" maxlength="1" class="form-control" autocomplete="off" style="text-align: center;font-size: 1.5rem;width: 3rem;margin: 0 0.2rem;" />
+                <input type="tel" maxlength="1" class="form-control" autocomplete="off" style="text-align: center;font-size: 1.5rem;width: 3rem;margin: 0 0.2rem;" />
+                <input type="tel" maxlength="1" class="form-control" autocomplete="off" style="text-align: center;font-size: 1.5rem;width: 3rem;margin: 0 0.2rem;" />
+                <input type="tel" maxlength="1" class="form-control" autocomplete="off" style="text-align: center;font-size: 1.5rem;width: 3rem;margin: 0 0.2rem;" />
+                <input type="tel" maxlength="1" class="form-control" autocomplete="off" style="text-align: center;font-size: 1.5rem;width: 3rem;margin: 0 0.2rem;" />
+              </div>
+            </div>
+            <div class="d-grid gap-2">
+              <button onclick="activate2FAEmail(this)" type="button" class="btn btn-fill btn-primary">Activate</button>
+              <button onclick="reSendEmail(this)" type="button" class="btn btn-fill btn-secondary">Resend Email</button>
+            </div>
+          </div>
+          <div id="update-2fa-email" style="display:none">
+            <div class="form-group">
+              <label for="email-status">2FA Email Status</label>
+              <select id="email-status" class="form-control">
+                <option value="0">Off</option>
+                <option value="1">On</option>
+              </select>
+              <small class="invalid-feedback" id="email-status-error"></small>
+            </div>
+            <div class="d-grid gap-2">
+              <button onclick="update2FAEmail(this)" type="button" class="btn btn-fill btn-primary">Update</button>
+            </div>
+          </div>
+          <div id="set-update-2fa-email" style="display:none">
+            <div class="form-group">
+              <label for="email-otp-update">OTP Code</label>
+              <div id="email-otp-update" class="d-flex" style="justify-content: space-between;">
+                <input type="tel" maxlength="1" class="form-control" autocomplete="off" style="text-align: center;font-size: 1.5rem;width: 3rem;margin: 0 0.2rem;" />
+                <input type="tel" maxlength="1" class="form-control" autocomplete="off" style="text-align: center;font-size: 1.5rem;width: 3rem;margin: 0 0.2rem;" />
+                <input type="tel" maxlength="1" class="form-control" autocomplete="off" style="text-align: center;font-size: 1.5rem;width: 3rem;margin: 0 0.2rem;" />
+                <input type="tel" maxlength="1" class="form-control" autocomplete="off" style="text-align: center;font-size: 1.5rem;width: 3rem;margin: 0 0.2rem;" />
+                <input type="tel" maxlength="1" class="form-control" autocomplete="off" style="text-align: center;font-size: 1.5rem;width: 3rem;margin: 0 0.2rem;" />
+                <input type="tel" maxlength="1" class="form-control" autocomplete="off" style="text-align: center;font-size: 1.5rem;width: 3rem;margin: 0 0.2rem;" />
+              </div>
+            </div>
+            <div class="d-grid gap-2">
+              <button onclick="setUpdate2FAEmail(this)" type="button" class="btn btn-fill btn-primary">Submit</button>
+              <button onclick="reSendEmail(this)" type="button" class="btn btn-fill btn-secondary">Resend Email</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 2FA GA -->
+  <div class="modal fade" id="modal2FAAuthenticator" tabindex="-1" aria-labelledby="2fa-ga-label" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <i class="fa fa-user-lock me-2"></i><h5 class="modal-title" id="2fa-ga-label">Edit 2FA Authenticator</h5>
+          <button type="button" class="btn-close bg-secondary" style="margin:-0.5rem -0.5rem 0.5rem auto;" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div id="2fa-ga-message"></div>
+          <div id="register-2fa-ga">
+            <div class="col-lg-12 mb-4 d-flex justify-content-center">
+              <div class="bg-white px-2 py-2">
+                <div id="qrcode"></div>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="ga-otp-secret">Secret Key</label>
+              <input type="text" autocomplete="new-password" class="form-control" id="ga-otp-secret" disabled>
+              <small class="invalid-feedback" id="ga-otp-secret-error"></small>
+            </div>
+            <div class="form-group">
+              <label for="ga-otp">OTP Code</label>
+              <div id="ga-otp" class="d-flex" style="justify-content: space-between;">
+                <input type="tel" maxlength="1" class="form-control" autocomplete="off" style="text-align: center;font-size: 1.5rem;width: 3rem;margin: 0 0.2rem;" />
+                <input type="tel" maxlength="1" class="form-control" autocomplete="off" style="text-align: center;font-size: 1.5rem;width: 3rem;margin: 0 0.2rem;" />
+                <input type="tel" maxlength="1" class="form-control" autocomplete="off" style="text-align: center;font-size: 1.5rem;width: 3rem;margin: 0 0.2rem;" />
+                <input type="tel" maxlength="1" class="form-control" autocomplete="off" style="text-align: center;font-size: 1.5rem;width: 3rem;margin: 0 0.2rem;" />
+                <input type="tel" maxlength="1" class="form-control" autocomplete="off" style="text-align: center;font-size: 1.5rem;width: 3rem;margin: 0 0.2rem;" />
+                <input type="tel" maxlength="1" class="form-control" autocomplete="off" style="text-align: center;font-size: 1.5rem;width: 3rem;margin: 0 0.2rem;" />
+              </div>
+            </div>
+            <div class="d-grid gap-2">
+              <button onclick="register2FAGA(this)" type="button" class="btn btn-fill btn-primary">Register</button>
+            </div>
+            <div class="col-lg-12">
+              <div class="alert alert-success" role="alert">
+                <b>How to activate:</b><br />
+                <ol>
+                  <li>Scan QRCode using <b>Authenticator</b> App.</li>
+                  <li>Then input the OTP code from it.</li>
+                  <li>Click Register Button</li>
+                </ol>
+              </div>
+            </div>
+            <div class="col-lg-12">
+              <div class="alert alert-light" role="alert">
+                <b>Important:</b><br>
+                You have to backup the secret key by your self. Keep it secret and safe or you will lose your account.
+              </div>
+            </div>
+          </div>
+          <div id="update-2fa-ga" style="display:none">
+            <div class="form-group">
+              <label for="ga-status">2FA Authenticator Status</label>
+              <select id="ga-status" class="form-control">
+                <option value="0">Off</option>
+                <option value="1">On</option>
+              </select>
+              <small class="invalid-feedback" id="ga-status-error"></small>
+            </div>
+            <div class="form-group">
+              <label for="ga-otp-update">OTP Code</label>
+              <div id="ga-otp-update" class="d-flex" style="justify-content: space-between;">
+                <input type="tel" maxlength="1" class="form-control" autocomplete="off" style="text-align: center;font-size: 1.5rem;width: 3rem;margin: 0 0.2rem;" />
+                <input type="tel" maxlength="1" class="form-control" autocomplete="off" style="text-align: center;font-size: 1.5rem;width: 3rem;margin: 0 0.2rem;" />
+                <input type="tel" maxlength="1" class="form-control" autocomplete="off" style="text-align: center;font-size: 1.5rem;width: 3rem;margin: 0 0.2rem;" />
+                <input type="tel" maxlength="1" class="form-control" autocomplete="off" style="text-align: center;font-size: 1.5rem;width: 3rem;margin: 0 0.2rem;" />
+                <input type="tel" maxlength="1" class="form-control" autocomplete="off" style="text-align: center;font-size: 1.5rem;width: 3rem;margin: 0 0.2rem;" />
+                <input type="tel" maxlength="1" class="form-control" autocomplete="off" style="text-align: center;font-size: 1.5rem;width: 3rem;margin: 0 0.2rem;" />
+              </div>
+            </div>
+            <div class="d-grid gap-2">
+              <button onclick="update2FAGA(this)" type="button" class="btn btn-fill btn-primary">Update</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <%~ include('_global_modal.html', it) %>
+  <%~ include('_global_js.html', it) %>
+  <script src="<%=it.baseAssetsUrl%>/assets/vendor/qrcodejs/qrcode.min.js"></script>
+  <script>
+    function getProfile() {
+      _ajax({
+        method: 'post',
+        url: '<% it.baseUrl %>/api/user/my-profile',
+        headers: {
+          'content-type': 'application/json',
+          'x-token': getToken()
+        }
+      }, function(err, res) {
+        if(err) return sendAlert('message', 'danger', err);
+        if(res && res.success) {
+          var item = res.data;
+          if(item.service !== 'internal') {
+            Dom.id('nav-change-pass').style.display = 'none';
+            Dom.id('mp-email').disabled = true;
+          }
+          Dom.id('mp-username').value = safeReturn(item.username);
+          Dom.id('mp-email').value = safeReturn(item.email);
+          Dom.id('mp-fullname').value = safeReturn(item.fullname);
+          if(item.data) {
+            Dom.id('mp-phone').value = safeReturn(item.data.phone);
+            Dom.id('mp-address').value = safeReturn(item.data.address);
+            Dom.id('mp-city').value = safeReturn(item.data.city);
+            Dom.id('mp-country').value = safeReturn(item.data.country);
+            Dom.id('mp-postal-code').value = safeReturn(item.data.postal_code);
+            Dom.id('mp-about-me').value = safeReturn(item.data.about_me);
+            Dom.id('badge-phone').innerHTML = safeReturn(item.data.phone);
+            Dom.id('badge-location').innerHTML = (safeReturn(item.data.city) !== '' ? safeReturn(item.data.city)+', '+ safeReturn(item.data.country) : '');
+            Dom.id('badge-about').innerHTML = safeReturn(item.data.about_me);
+          }
+          Dom.id('mp-profil-pic').src = item.gravatar;
+          Dom.id('mp-display-name').innerHTML = item.fullname ? item.fullname : item.username;
+          Dom.id('mp-display-email').innerHTML = item.email;
+          Dom.id('mp-role').innerHTML = item.role;
+          Dom.id('badge-profil-pic').src = item.gravatar + (item.gravatar.indexOf('gravatar.com') !== -1 ? '?size=200': '');
+          Dom.id('badge-name').innerHTML = item.fullname ? item.fullname : item.username;
+        } else {
+          sendAlert('message', 'danger', res.message);
+        }
+      });
+    }
+
+    function get2FAInfo() {
+      _ajax({
+        method: 'post',
+        url: '<% it.baseUrl %>/api/user/2fa/info',
+        headers: {
+          'content-type': 'application/json',
+          'x-token': getToken()
+        }
+      }, function(err, res) {
+        if(err) return sendAlert('message', 'danger', err);
+        if(res && res.success) {
+          dtSecurity.list = [...res.data];
+        } else {
+          sendAlert('message', 'danger', res.message);
+        }
+      });
+    }
+
+    let dtSecurity = store({
+      list: [],
+      message: 'No records found.'
+    });
+
+    function tableSecurity() {
+      let dom = `<hr class="horizontal dark">
+        <p class="text-uppercase text-sm">2FA/MFA Security</p>
+        <div class="row">
+          <div class="col-lg-12">
+            <table class="table table-striped-columns">
+              <thead>
+                <tr>
+                  <th style="padding-left:7px"><span class="strong text-secondary">Type</span></th>
+                  <th style="padding-left:7px"><span class="strong text-secondary">Registered</span></th>
+                  <th style="padding-left:7px"><span class="strong text-secondary">Status</span></th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody>
+                ${dtSecurity.list.map(function(item) {
+                  var statuscolor = 'secondary';
+                  var statustext = 'Off';
+                  switch(item.status) {
+                    case 1:
+                      statuscolor = 'success';
+                      statustext = 'On';
+                      break;
+                  }
+                  var activationcolor = 'secondary';
+                  var activationtext = 'No';
+                  switch(item.activation) {
+                    case 1:
+                      activationcolor = 'success';
+                      activationtext = 'Yes';
+                      break;
+                  }
+                  return `<tr>
+                    <td><span class="text-secondary">${item.type}</span></td>
+                    <td id="2fa-${item.type.toLowerCase()}-activation" data-value="${item.activation}"><span class="badge bg-gradient-${activationcolor}">${activationtext}</span></td>
+                    <td id="2fa-${item.type.toLowerCase()}-status" data-value="${item.status}"><span class="badge bg-gradient-${statuscolor}">${statustext}</span></td>
+                    <td>
+                      <a href="javascript:;" style="cursor:pointer;" onclick="openModal('modal2FA${item.type}')"><i class="fa fa-pencil"></i></a>
+                      ${item.can_be_removed? ` | <a href="javascript:;" style="cursor:pointer;" onclick="reset2FA('${item.type.toLowerCase()}')"><i class="fa fa-trash-alt text-danger"></i></a>` : ''}
+                    </td>
+                  </tr>`;
+                }).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>`;
+      if (dtSecurity.list.length > 0) {
+        return dom;
+      } else {
+        return '';
+      }
+    }
+
+    component('#table-security', tableSecurity, {events: true});
+
+    function generateQRCode(text) {
+      var qr = document.getElementById("qrcode");
+      qr.innerHTML = '';
+      var qrcode = new QRCode(qr, {
+        text: text,
+        width: 256,
+        height: 256,
+        colorDark : "#000000",
+        colorLight : "#ffffff",
+        correctLevel : QRCode.CorrectLevel.H
+      });
+    }
+
+    function openModal(name, param) {
+      refreshOTP();
+      switch(name) {
+        case 'modal2FAEmail':
+            modal2FAEmail.show();
+            if(Dom.id('2fa-email-activation').getAttribute('data-value') === '0') {
+              Dom.id('register-2fa-email').style.display = 'block';
+              Dom.id('activate-2fa-email').style.display = 'none';
+            } else {
+              Dom.id('register-2fa-email').style.display = 'none';
+              Dom.id('activate-2fa-email').style.display = 'none';
+              Dom.id('update-2fa-email').style.display = 'block';
+              Dom.id('set-update-2fa-email').style.display = 'none';
+              Dom.id('email-status').value = Dom.id('2fa-email-status').getAttribute('data-value');
+            }
+          break;
+        case 'modal2FAAuthenticator':
+            if(Dom.id('2fa-authenticator-activation').getAttribute('data-value') === '0') {
+              Dom.id('register-2fa-ga').style.display = 'block';
+              Dom.id('update-2fa-ga').style.display = 'none';
+            } else {
+              Dom.id('register-2fa-ga').style.display = 'none';
+              Dom.id('update-2fa-ga').style.display = 'block';
+              Dom.id('ga-status').value = Dom.id('2fa-authenticator-status').getAttribute('data-value');
+            }
+            modal2FAAuthenticator.show();
+            _ajax({
+              method: 'post',
+              url: '<% it.baseUrl %>/api/user/2fa/ga/generate',
+              headers: {
+                'x-token': getToken()
+              }
+            }, function(err, res) {
+              if(err) return sendAlert('2fa-ga-message', 'danger', err);
+              if(res && res.success) {
+                Dom.id('ga-otp-secret').value = res.data.secret;
+                generateQRCode(res.data.uri);
+              }
+            });
+          break;
+      }
+    }
+
+    function register2FAEmail(btn) {
+      btn.disabled = true;
+      axios({
+        method: 'post',
+        url: '<% it.baseUrl %>/api/user/2fa/email/status/update',
+        headers: {
+          'content-type': 'application/json',
+          'x-token': getToken()
+        },
+        data: {
+          status: 1
+        }
+      }).then(function(response) {
+        console.log(response.data);
+      }).catch(function(error) {
+        if(error.response.status === 400) {
+          if(error.response.data.required) {
+            sendAlert('2fa-email-message', 'success', 'We\'ve sent you an email with OTP code.');
+            Dom.id('register-2fa-email').style.display = 'none';
+            Dom.id('activate-2fa-email').style.display = 'block';
+          } else {
+            sendAlert('2fa-email-message', 'danger', error.response.data.message);
+          }
+        } else {
+          sendAlert('2fa-email-message', 'danger', error.message);
+        }
+      }).finally(function() {
+        btn.disabled = false;
+      });
+    }
+
+    function activate2FAEmail(btn) {
+      btn.disabled = true;
+      axios({
+        method: 'post',
+        url: '<% it.baseUrl %>/api/user/2fa/email/status/update',
+        headers: {
+          'content-type': 'application/json',
+          'x-token': getToken(),
+          'x-email-otp': getOtpValues('email-otp')
+        },
+        data: {
+          status: 1
+        }
+      }).then(function(response) {
+        sendAlert('2fa-email-message', 'success', response.data.message);
+        get2FAInfo();
+        refreshOTP();
+      }).catch(function(error) {
+        if(error.response.status === 401) {
+          sendAlert('2fa-email-message', 'danger', error.response.data.message);
+        } else {
+          sendAlert('2fa-email-message', 'danger', error.message);
+        }
+      }).finally(function() {
+        btn.disabled = false;
+      });
+    }
+
+    function update2FAEmail(btn) {
+      btn.disabled = true;
+      axios({
+        method: 'post',
+        url: '<% it.baseUrl %>/api/user/2fa/email/status/update',
+        headers: {
+          'content-type': 'application/json',
+          'x-token': getToken()
+        },
+        data: {
+          status: parseInt(Dom.id('email-status').value)
+        }
+      }).then(function(response) {
+        console.log(response.data);
+      }).catch(function(error) {
+        if(error.response.status === 400) {
+          if(error.response.data.required) {
+            sendAlert('2fa-email-message', 'success', 'We\'ve sent you an email with OTP code.');
+            Dom.id('update-2fa-email').style.display = 'none';
+            Dom.id('set-update-2fa-email').style.display = 'block';
+          } else {
+            sendAlert('2fa-email-message', 'danger', error.response.data.message);
+          }
+        } else {
+          sendAlert('2fa-email-message', 'danger', error.message);
+        }
+      }).finally(function() {
+        btn.disabled = false;
+      });
+    }
+
+    function setUpdate2FAEmail(btn) {
+      btn.disabled = true;
+      axios({
+        method: 'post',
+        url: '<% it.baseUrl %>/api/user/2fa/email/status/update',
+        headers: {
+          'content-type': 'application/json',
+          'x-token': getToken(),
+          'x-email-otp': getOtpValues('email-otp-update')
+        },
+        data: {
+          status: parseInt(Dom.id('email-status').value)
+        }
+      }).then(function(response) {
+        sendAlert('2fa-email-message', 'success', response.data.message);
+        cleanOtpValues('email-otp-update');
+        Dom.id('update-2fa-email').style.display = 'block';
+        Dom.id('set-update-2fa-email').style.display = 'none';
+        get2FAInfo();
+      }).catch(function(error) {
+        if(error.response.status === 401) {
+          sendAlert('2fa-email-message', 'danger', error.response.data.message);
+        } else {
+          sendAlert('2fa-email-message', 'danger', error.message);
+        }
+      }).finally(function() {
+        btn.disabled = false;
+      });
+    }
+
+    function reSendEmail(btn) {
+      btn.disabled = true;
+      axios({
+        method: 'post',
+        url: '<% it.baseUrl %>/api/user/2fa/email/resend',
+        headers: {
+          'content-type': 'application/json',
+          'x-token': getToken()
+        }
+      }).then(function(response) {
+        sendAlert('2fa-email-message', 'success', response.data.message);
+      }).catch(function(error) {
+        sendAlert('2fa-email-message', 'danger', error.message);
+      }).finally(function() {
+        btn.disabled = false;
+      });
+    }
+
+    function register2FAGA(btn) {
+      btn.disabled = true;
+      _ajax({
+        method: 'post',
+        url: '<% it.baseUrl %>/api/user/2fa/ga/activation',
+        headers: {
+          'x-token': getToken()
+        },
+        data: {
+          secret: Dom.id('ga-otp-secret').value,
+          otp_code: getOtpValues('ga-otp')
+        }
+      }, function(err, res) {
+        btn.disabled = false;
+        if(err) return sendAlert('2fa-ga-message', 'danger', err);
+        if(res && res.success) {
+          sendAlert('2fa-ga-message', 'success', res.message);
+          get2FAInfo();
+          refreshOTP();
+          btn.disabled = true;
+        } else {
+          sendAlert('2fa-ga-message', 'danger', res.message);
+        }
+      });
+    }
+
+    function update2FAGA(btn) {
+      btn.disabled = true;
+      _ajax({
+        method: 'post',
+        url: '<% it.baseUrl %>/api/user/2fa/ga/status/update',
+        headers: {
+          'x-token': getToken()
+        },
+        data: {
+          status: parseInt(Dom.id('ga-status').value),
+          otp_code: getOtpValues('ga-otp-update')
+        }
+      }, function(err, res) {
+        btn.disabled = false;
+        if(err) return sendAlert('2fa-ga-message', 'danger', err);
+        if(res && res.success) {
+          sendAlert('2fa-ga-message', 'success', res.message);
+          get2FAInfo();
+          refreshOTP();
+        } else {
+          sendAlert('2fa-ga-message', 'danger', res.message);
+        }
+      });
+    }
+
+    function reset2FA(type) {
+      var typeid = '';
+      switch(type) {
+        case 'email':
+          typeid = 'email';
+          break;
+        case 'authenticator':
+          typeid = 'ga';
+          break;
+      }
+      confirmation('Are you sure?', 'Once it deleted, you can\'t get it back!', function () {
+        _ajax({
+          method: 'post',
+          url: '<% it.baseUrl %>/api/user/2fa/'+typeid+'/reset',
+          headers: {
+            'x-token': getToken()
+          }
+        }, function(err, res) {
+          if(err) return sendAlert('message', 'danger', err);
+          if(res && res.success) {
+            sendAlert('message', 'success', res.message);
+            get2FAInfo();
+          } else {
+            sendAlert('message', 'danger', res.message);
+          }
+        });
+      });
+    }
+
+    function refreshOTP() {
+      cleanOtpValues('email-otp');
+      cleanOtpValues('email-otp-update');
+      cleanOtpValues('ga-otp');
+      cleanOtpValues('ga-otp-update');
+    }
+
+    function getOtpValues(el) {
+			const inputs = document.querySelectorAll('#'+el+' input[type="tel"]');
+      let otpValue = '';
+      inputs.forEach(input => {
+			  otpValue += input.value;
+			});
+			return otpValue;
+		}
+
+    function cleanOtpValues(el) {
+			const inputs = document.querySelectorAll('#'+el+' input[type="tel"]');
+			inputs.forEach(input => {
+			  input.value = '';
+			});
+		}
+
+    function addInputFocusListeners(el) {
+      const inputs = document.querySelectorAll('#'+el+' input[type="tel"]');
+
+      inputs.forEach((input, index) => {
+        input.addEventListener('input', () => {
+          if (input.value.length === 1) {
+            if (index < inputs.length - 1) {
+              inputs[index + 1].focus();
+              inputs[index + 1].select();
+            }
+          }
+        });
+
+        input.addEventListener('keydown', (e) => {
+          if (e.key === 'Backspace' && input.value.length === 0) {
+            if (index > 0) {
+              inputs[index - 1].focus();
+            }
+          }
+        });
+
+        inputs[0].addEventListener('paste', (e) => {
+          const pasteData = (e.clipboardData || window.clipboardData).getData('text');
+          if (pasteData.length === inputs.length) {
+            inputs.forEach((input, index) => {
+              input.value = pasteData[index];
+            });
+            inputs[inputs.length - 1].focus();
+          }
+          e.preventDefault();
+        });
+      });
+    }
+
+    function submitUpdate(e) {
+      e.disabled = true;
+      _ajax({
+        method: 'post',
+        url: '<% it.baseUrl %>/api/user/my-profile/update',
+        headers: {
+          'content-type': 'application/json',
+          'x-token': getToken()
+        },
+        data: {
+          username: Dom.id('mp-username').value,
+          fullname: Dom.id('mp-fullname').value,
+          email: Dom.id('mp-email').value,
+          data: {
+            phone: Dom.id('mp-phone').value,
+            address: Dom.id('mp-address').value,
+            city: Dom.id('mp-city').value,
+            country: Dom.id('mp-country').value,
+            postal_code: Dom.id('mp-postal-code').value,
+            about_me: Dom.id('mp-about-me').value
+          }
+        }
+      }, function(err, res) {
+        e.disabled = false;
+        if(err) return sendAlert('message', 'danger', err);
+        if(res && res.success) {
+          sendAlert('message', 'success', res.message);
+          getProfile();
+        }
+      });
+    }
+
+    function submitSuspend(e) {
+      confirmation('Are you sure?', 'Once it deleted, you can\'t get it back!', function () {
+        e.disabled = true;
+        _ajax({
+          method: 'post',
+          url: '<% it.baseUrl %>/api/user/my-profile/suspend',
+          headers: {
+            'content-type': 'application/json',
+            'x-token': getToken()
+          },
+          data: {
+            username: Dom.id('mp-username').value
+          }
+        }, function(err, res) {
+          e.disabled = false;
+          if(err) return sendAlert('message', 'danger', err);
+          if(res && res.success) {
+            logout();
+          }
+        });
+      });
+    }
+
+    function safeReturn(value) {
+      return value ? value : '';
+    }
+
+    function checkEmail(email) {
+      if(email !== Dom.id('mp-display-email').innerHTML.trim()) {
+        _ajax({
+          method: 'get',
+          url: '<% it.baseUrl %>/api/user/check-email/'+email
+        }, function(err, res) {
+          if (err) return console.log(err);
+          if(res.statusCode === 200) {
+            if(res.data.total) {
+              setInvalid('mp-email', true, res.message);
+            } else {
+              setInvalid('mp-email', false);
+            }
+          }
+        });
+      } else {
+        setInvalid('mp-email', false);
+      }
+    }
+
+    // on load
+    document.addEventListener('DOMContentLoaded', function () {
+      loadListener();
+    }, false);
+
+    var modal2FAEmail = undefined;
+    var modal2FAAuthenticator = undefined;
+    document.addEventListener('reef:render', function (event) {
+      if(event.target.id === 'table-security') {
+        modal2FAEmail = new bootstrap.Modal(Dom.id('modal2FAEmail'), {
+          keyboard: false
+        });
+
+        modal2FAAuthenticator = new bootstrap.Modal(Dom.id('modal2FAAuthenticator'), {
+          keyboard: false
+        });
+      }
+		});
+
+    function loadListener() {
+      // code here
+      getProfile();
+      get2FAInfo();
+      Dom.addListener(Dom.id('mp-email'), Dom.Event.ON_BLUR, function(e) {
+        if (this.value.trim().length > 2) {
+          checkEmail(this.value.trim());
+        }
+      });
+      addInputFocusListeners('email-otp');
+      addInputFocusListeners('email-otp-update');
+      addInputFocusListeners('ga-otp');
+      addInputFocusListeners('ga-otp-update');
+    }
+  </script>

@@ -1,0 +1,86 @@
+<% layout('_layout.html') %>
+<main class="main-content  mt-0">
+    <section>
+      <div class="container py-8">
+        <div class="row">
+          <div class="card card-plain">
+            <div class="card-header">
+              <h1>User Data Deletion Policy</h1>
+              <p>Updated at 2024-08-24</p>
+            </div>
+            <div class="card-body">
+                <p>At <%=it.siteName%>, we respect your privacy and your right to manage your personal data. This document outlines our policy regarding user data deletion and provides a step-by-step guide on how to delete your account and associated data from our platform.</p>
+
+
+              <h2 class="mt-5">What Happens When You Delete Your Account</h2>
+              <p>When you choose to delete your account:
+                <ul>
+                  <li>All personal data associated with your account will be permanently deleted from our servers.</li>
+                  <li>You will lose access to any services or content associated with your account.</li>
+                  <li>Any content you have uploaded, such as posts, comments, or media, will be permanently removed.</li>
+                  <li>This action is irreversible, and we will not be able to recover your account or data once it has been deleted.</li>
+                </ul>
+              </p>
+
+
+              <h2 class="mt-5">How to Delete Your Account</h2>
+              <p>If you decide to delete your account, follow the steps below:
+              </p>
+
+              <h3 class="mt-2">Step 1: Log in to Your Account</h3>
+              <ul>
+                <li>Visit OpenSSO and log in using your credentials.</li>
+                <li>Navigate to the "My Profile" page. You can find this in the top-right corner of the website or through the main navigation menu.</li>
+              </ul>
+
+              <h3 class="mt-2">Step 2: Access the Deletion Option</h3>
+              <ul>
+                <li>On the "My Profile" page, scroll down to the "Account Settings" section.</li>
+                <li>Look for the "Delete Account" button. This button is typically located at the bottom of the page under your account settings.</li>
+              </ul>
+
+              <h3 class="mt-2">Step 3: Confirm Deletion</h3>
+              <ul>
+                <li>Click the "Delete Account" button. A confirmation pop-up will appear, asking you to confirm your decision.</li>
+                <li>Review the information in the confirmation message to ensure you understand the consequences of deleting your account.</li>
+                <li>If you are certain you want to proceed, click the "Confirm Delete" button.</li>
+              </ul>
+
+              <h3 class="mt-2">Step 4: Account Deletion Completion</h3>
+              <ul>
+                <li>Once confirmed, your account will be scheduled for deletion. This process is typically completed immediately, but it may take up to 24 hours for all associated data to be removed from our servers.</li>
+                <li>You will receive a final email confirmation from us notifying you that your account and data have been deleted.</li>
+              </ul>
+
+              <h2 class="mt-5">Important Considerations</h2>
+              <ul>
+                <li>If you have any ongoing subscriptions or active services, ensure they are canceled before deleting your account.</li>
+                <li>Deleting your account will result in the loss of access to all services, content, and features associated with your profile.</li>
+                <li>If you need assistance or have any concerns before deleting your account, please contact our support team at <%=it.authorEmail%>.</li>
+              </ul>
+
+              <h2 class="mt-5">Contact Us</h2>
+              <p>Don't hesitate to contact us if you have any questions.
+                <ul>
+                  <li>Via Email: <%=it.authorEmail%> </li>
+                </ul>
+              </p>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <%~ include('_footer.html', it) %>
+  <%~ include('_global_js.html', it) %>
+  <script>
+    // on load
+    document.addEventListener('DOMContentLoaded', function () {
+      loadListener();
+    }, false);
+
+    function loadListener() {
+      //
+    }
+  </script>

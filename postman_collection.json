@@ -1,0 +1,2457 @@
+{
+	"info": {
+		"_postman_id": "ca8dffe1-6e14-428a-b822-4a85a5ecee8f",
+		"name": "Open SSO",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "1367827"
+	},
+	"item": [
+		{
+			"name": "User",
+			"item": [
+				{
+					"name": "Add User",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "X-Token",
+								"value": "",
+								"description": "This is a JWT Token that you get from login response"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n\t\"username\": \"\", // required, strict validation, alphanumeric, dot, underscore, plus, lowercase, minLength 3 or maxLength 64\n\t\"email\": \"\", // required, strict validation, lowercase email format\n\t\"role\": \"\", // required, only two options, admin or member\n\t\"password\": \"\" // required, minLength 6 and maxLength 20\n}"
+						},
+						"url": {
+							"raw": "http://localhost:3000/api/user/add",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"user",
+								"add"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update User",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "X-Token",
+								"value": "",
+								"description": "This is a JWT Token that you get from login response"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n\t\"username\": \"\", // required, strict validation, alphanumeric, dot, underscore, plus, lowercase, minLength 3 or maxLength 64\n\t\"email\": \"\", // required, strict validation, lowercase email format\n\t\"role\": \"\", // required, only two options, admin or member\n\t\"status\": 1 // required, 1 is active, 0 is suspended\n}"
+						},
+						"url": {
+							"raw": "http://localhost:3000/api/user/update",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"user",
+								"update"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Status User",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "X-Token",
+								"value": "",
+								"description": "This is a JWT Token that you get from login response"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n\t\"username\": \"\", // required, strict validation, alphanumeric, dot, underscore, plus, lowercase, minLength 3 or maxLength 64\n\t\"status\": 1 // required, 1 is active, 0 is suspended\n}"
+						},
+						"url": {
+							"raw": "http://localhost:3000/api/user/status/update",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"user",
+								"status",
+								"update"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete User",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "X-Token",
+								"value": "",
+								"description": "This is a JWT Token that you get from login response"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n\t\"username\": \"\" // required, strict validation, alphanumeric, dot, underscore, plus, lowercase, minLength 3 or maxLength 64\n}"
+						},
+						"url": {
+							"raw": "http://localhost:3000/api/user/delete",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"user",
+								"delete"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get User List",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "X-Token",
+								"value": "",
+								"description": "This is a JWT Token that you get from login response"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n\t\"search\": \"\",\n\t\"last_created_at\": 0, // when you set 0, this will display descending last data, you can set with the value \"created_at\" from the last row of its data to show the next data (loadmore)\n\t\"limit\": 10\n}"
+						},
+						"url": {
+							"raw": "http://localhost:3000/api/user/list",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"user",
+								"list"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get User Last Login List",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "X-Token",
+								"value": "",
+								"description": "This is a JWT Token that you get from login response"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n\t\"search\": \"\",\n\t\"last_login_at\": 0, // when you set 0, this will display descending last data, you can set with the value \"created_at\" from the last row of its data to show the next data (loadmore)\n\t\"limit\": 10\n}"
+						},
+						"url": {
+							"raw": "http://localhost:3000/api/user/lastlogin/list",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"user",
+								"lastlogin",
+								"list"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get User Total This Month",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "X-Token",
+								"value": "",
+								"description": "This is a JWT Token that you get from login response"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": ""
+						},
+						"url": {
+							"raw": "http://localhost:3000/api/user/total/month",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"user",
+								"total",
+								"month"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get User Total This Year",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "X-Token",
+								"value": "",
+								"description": "This is a JWT Token that you get from login response"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": ""
+						},
+						"url": {
+							"raw": "http://localhost:3000/api/user/total/year",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"user",
+								"total",
+								"year"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get User Total Inactive",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "X-Token",
+								"value": "",
+								"description": "This is a JWT Token that you get from login response"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": ""
+						},
+						"url": {
+							"raw": "http://localhost:3000/api/user/total/inactive",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"user",
+								"total",
+								"inactive"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get User Total Monthly List",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "X-Token",
+								"value": "",
+								"description": "This is a JWT Token that you get from login response"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": ""
+						},
+						"url": {
+							"raw": "http://localhost:3000/api/user/total/list",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"user",
+								"total",
+								"list"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get User Total Active",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "X-Token",
+								"value": "",
+								"description": "This is a JWT Token that you get from login response"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": ""
+						},
+						"url": {
+							"raw": "http://localhost:3000/api/user/total/active",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"user",
+								"total",
+								"active"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Import User",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "X-Token",
+								"value": "",
+								"description": "This is a JWT Token that you get from login response",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    // \"id\": \"\", // optional, you're able to inject the old user id\n\t\"username\":\"yourusername\",  // required, loose validation, but you should follow alphanumeric, dot, underscore, plus, lowercase, minLength 3 or maxLength 64\n\t\"email\":\"youremail@gmail.com\"  // required, loose validation, lowercase email format\n\t// \"password\":\"123456\",  // optional, you can let your user to use forgot password, minLength 6 & maxLength 20\n    // \"name\": \"Tester 22\",  // optional, you can set their fullname\n    // \"data\": { // optional, field data is dynamic, you can input anything / whatever information at here\n    //     \"address\": \"\",\n    //     \"whatever\": \"\"\n    // },\n    // \"gravatar\": \"\", // optional, this is the url / link image for user profile picture\n    // \"hash_value\": \"\",  // optional, you can use this if using same algorithm bcrypt with rounds 10\n    // \"status\": 1,  // optional, you are able to import your suspended user, 1 is active, 0 is suspended\n    // \"created_at\": 1234567890123,  // optional, you can't miss their registered date (unix date)\n    // \"modified_at\": 1718338988865  // optional, you can't miss their last modified date (unix date)\n}"
+						},
+						"url": {
+							"raw": "http://localhost:3000/api/user/data/import",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"user",
+								"data",
+								"import"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Profile",
+			"item": [
+				{
+					"name": "Change Password",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "X-Token",
+								"value": "",
+								"description": "This is a JWT Token that you get from login response"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{ \n\t\"oldpassword\": \"\", // minLength 6 and maxLength 20\n\t\"newpassword\": \"\" // minLength 6 and maxLength 20\n}"
+						},
+						"url": {
+							"raw": "http://localhost:3000/api/user/change-password",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"user",
+								"change-password"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "My Profile",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "X-Token",
+								"value": "",
+								"description": "This is a JWT Token that you get from login response"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:3000/api/user/my-profile",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"user",
+								"my-profile"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Profile",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "X-Token",
+								"value": "",
+								"description": "This is a JWT Token that you get from login response"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n\t\"fullname\": \"M ABD AZIZ ALFIAN\", // fullname\n\t\"email\": \"aalfiann@gmail.com\", // required, strict validation, lowercase email format\n\t\"data\": { // fields data is dynamic, you are able to put any information here\n\t\t\"address\": \"Jakarta Timur DKI Jakarta\",\n\t\t\"about_me\": \"Just ordinary developer\"\n\t}\n}"
+						},
+						"url": {
+							"raw": "http://localhost:3000/api/user/my-profile/update",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"user",
+								"my-profile",
+								"update"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Suspend User",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "X-Token",
+								"value": "",
+								"description": "This is a JWT Token that you get from login response"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n\t\"username\": \"\" // required, strict validation, alphanumeric, dot, underscore, plus, lowercase, minLength 3 or maxLength 64\n}"
+						},
+						"url": {
+							"raw": "http://localhost:3000/api/user/my-profile/suspend",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"user",
+								"my-profile",
+								"suspend"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Test",
+			"item": [
+				{
+					"name": "Test Connection DB",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/api/test/connection-database",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"test",
+								"connection-database"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Test Cache",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/api/test/cache",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"test",
+								"cache"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Menu",
+			"item": [
+				{
+					"name": "Add Menu Parent",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "X-Token",
+								"value": "",
+								"description": "This is a JWT Token that you get from login response"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n\t\"name\":\"Tester\", // Title of menu\n\t\"url\":\"/tester\", // URL of menu page\n\t\"role\":\"admin, member\", // this page will appearing on user with admin or member role\n\t\"position\": 1, // the position of menu list\n\t\"icon\":\"ni ni-single-02 text-success\", // icon menu, support fontawesome too\n\t\"group\": \"account\" // group of menu\n}"
+						},
+						"url": {
+							"raw": "http://localhost:3000/api/menu/parent/add",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"menu",
+								"parent",
+								"add"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Menu Parent",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "X-Token",
+								"value": "",
+								"description": "This is a JWT Token that you get from login response"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n\t\"id\": \"\", // this is a menu id\n\t\"name\":\"Tester 2\", // title of menu\n\t\"url\":\"/tester-2\", // url of menu page\n\t\"role\":\"admin\", // this page will appearing on user with admin role only\n\t\"position\": 3, // the position of menu list\n\t\"status\": 1, // 1 is active, 0 is inactive\n\t\"icon\":\"ni ni-bullet-list-67 text-danger\", // icon of menu, support fontawesome too\n\t\"group\": \"admin\" // group of menu\n}"
+						},
+						"url": {
+							"raw": "http://localhost:3000/api/menu/parent/update",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"menu",
+								"parent",
+								"update"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Menu Parent",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "X-Token",
+								"value": "",
+								"description": "This is a JWT Token that you get from login response"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n\t\"id\": \"\" // this is id menu\n}"
+						},
+						"url": {
+							"raw": "http://localhost:3000/api/menu/parent/delete",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"menu",
+								"parent",
+								"delete"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get List Menu Parent",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "X-Token",
+								"value": "",
+								"description": "This is a JWT Token that you get from login response"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:3000/api/menu/parent/list",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"menu",
+								"parent",
+								"list"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get List Menu Parent by Role",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "X-Token",
+								"value": "",
+								"description": "This is a JWT Token that you get from login response"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:3000/api/menu/parent/list-by-role",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"menu",
+								"parent",
+								"list-by-role"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get List Menu Parent by Group",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "X-Token",
+								"value": "",
+								"description": "This is a JWT Token that you get from login response"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:3000/api/menu/parent/list/admin",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"menu",
+								"parent",
+								"list",
+								"admin"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get List Menu Parent by Role Grouped",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "X-Token",
+								"value": "",
+								"description": "This is a JWT Token that you get from login response"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:3000/api/menu/parent/list-by-role/grouped",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"menu",
+								"parent",
+								"list-by-role",
+								"grouped"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Set Status Menu Parent",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "X-Token",
+								"value": "",
+								"description": "This is a JWT Token that you get from login response"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n\t\"id\":\"\", // id menu\n\t\"status\": 0 // 1 is active, 0 is inactive\n}"
+						},
+						"url": {
+							"raw": "http://localhost:3000/api/menu/parent/set-status",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"menu",
+								"parent",
+								"set-status"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Set Menu Child",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "X-Token",
+								"value": "",
+								"description": "This is a JWT Token that you get from login response"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"id\": \"\", // this is an id menu\n    \"child\": [ // this is the child of this menu\n        {\n            \"name\": \"My Profile\",\n            \"url\": \"/my-profile\",\n            \"position\": 1\n        },\n        {\n            \"name\": \"Change Password\",\n            \"url\": \"/change-password\",\n            \"position\": 2\n        }\n    ]\n}"
+						},
+						"url": {
+							"raw": "http://localhost:3000/api/menu/parent/set-menu-child",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"menu",
+								"parent",
+								"set-menu-child"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "F.A.Q",
+			"item": [
+				{
+					"name": "Add FAQ",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "X-Token",
+								"value": "",
+								"description": "This is a JWT Token that you get from login response"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n\t\"question\": \"\",\n\t\"answer\": \"\",\n\t\"position\": \"\" // position of faq list\n}"
+						},
+						"url": {
+							"raw": "http://localhost:3000/api/master/faq/add",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"master",
+								"faq",
+								"add"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update FAQ",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "X-Token",
+								"value": "",
+								"description": "This is a JWT Token that you get from login response"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n\t\"id\": \"\", // this is an id faq\n\t\"question\": \"\",\n\t\"answer\": \"\",\n\t\"position\": \"\" // position of faq list\n}"
+						},
+						"url": {
+							"raw": "http://localhost:3000/api/master/faq/update",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"master",
+								"faq",
+								"update"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete FAQ",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "X-Token",
+								"value": ""
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n\t\"id\": \"\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:3000/api/master/faq/delete",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"master",
+								"faq",
+								"delete"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Set Status FAQ",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "X-Token",
+								"value": "",
+								"description": "This is a JWT Token that you get from login response"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n\t\"id\": \"\", // this is an id faq\n\t\"status\": 0 // 1 is active, 0 is inactive\n}"
+						},
+						"url": {
+							"raw": "http://localhost:3000/api/master/faq/set-status",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"master",
+								"faq",
+								"set-status"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "List",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "X-Token",
+								"value": "",
+								"description": "This is a JWT Token that you get from login response"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:3000/api/master/faq/list",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"master",
+								"faq",
+								"list"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Public List",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:3000/api/faq/list",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"faq",
+								"list"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "SSO",
+			"item": [
+				{
+					"name": "Add SSO",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "X-Token",
+								"value": "",
+								"description": "This is a JWT Token that you get from login response"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n\t\"name\": \"Name App\", // required, a SSO name for your app\n\t\"callback_url\": \"http://localhost:8080/your_callback_page\", // required, this is your redirect page, we will send you the token\n    \"webhook_url\": \"http://localhost:5555/webhook_listener\" // optional, if you put your webhook url, we will send the token via webhook\n    // \"mode_strict\": 1 // optional, when you activate this, you have to set whitelist, 1 is active, 0 is inactive\n    // \"whitelist\": [\"http://localhost:8080\"] // give permission to your redirect page (mode_strict should activated)\n}"
+						},
+						"url": {
+							"raw": "http://localhost:3000/api/sso/add",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"sso",
+								"add"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update SSO",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "X-Token",
+								"value": "",
+								"description": "This is a JWT Token that you get from login response"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n\t\"id\": \"\", // required, id of sso\n\t\"name\": \"\", // required, a SSO name for your app\n\t\"callback_url\": \"\" // required, this is your redirect page, we will send you the token\n    // \"webhook_url\": \"\" // optional, if you put your webhook url, we will send the token via webhook\n    // \"mode_strict\": 1  // optional, when you activate this, you have to set whitelist, 1 is active, 0 is inactive\n    // \"whitelist\": [ // give permission to your redirect page (mode_strict should activated)\n    //     \"http://localhost:8080\",\n    //     \"http://sub.localhost:7000\",\n    //     \"http://sso.localhost:8000\",\n    //     \"http://sso.localhost:9000\"\n    // ]\n}"
+						},
+						"url": {
+							"raw": "http://localhost:3000/api/sso/update",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"sso",
+								"update"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete SSO",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "X-Token",
+								"value": "",
+								"description": "This is a JWT Token that you get from login response"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n\t\"id\": \"\" // id of sso\n}"
+						},
+						"url": {
+							"raw": "http://localhost:3000/api/sso/delete",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"sso",
+								"delete"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Set Status SSO",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "X-Token",
+								"value": "",
+								"description": "This is a JWT Token that you get from login response"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n\t\"id\": \"\", // id of sso\n\t\"status\": 0 // 1 is active, 0 is inactive\n}"
+						},
+						"url": {
+							"raw": "http://localhost:3000/api/sso/set-status",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"sso",
+								"set-status"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Generate New SSO Key",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "X-Token",
+								"value": "",
+								"description": "This is a JWT Token that you get from login response"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n\t\"id\": \"\" // id sso\n}"
+						},
+						"url": {
+							"raw": "http://localhost:3000/api/sso/generate-key",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"sso",
+								"generate-key"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "List",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "X-Token",
+								"value": "",
+								"description": "This is a JWT Token that you get from login response"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n\t\"search\": \"\",\n\t\"last_created_at\": 0, // when you set 0, this will display descending last data, you can set with the value \"created_at\" from the last row of its data to show the next data (loadmore)\n\t\"limit\": 10\n}"
+						},
+						"url": {
+							"raw": "http://localhost:3000/api/sso/list",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"sso",
+								"list"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Master List",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "X-Token",
+								"value": "",
+								"description": "This is a JWT Token that you get from login response"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n\t\"search\": \"\",\n\t\"last_created_at\": 0, // when you set 0, this will display descending last data, you can set with the value \"created_at\" from the last row of its data to show the next data (loadmore)\n\t\"limit\": 10\n}"
+						},
+						"url": {
+							"raw": "http://localhost:3000/api/master/sso/list",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"master",
+								"sso",
+								"list"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Oauth",
+			"item": [
+				{
+					"name": "Request Token",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Access-Key",
+								"value": "",
+								"description": "This is a key that you get by creating a data SSO"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:3000/api/oauth/request_token",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"oauth",
+								"request_token"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Oauth Google",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Access-Token",
+								"value": "",
+								"description": "This is a Token that you get from Request Token"
+							},
+							{
+								"key": "x-email-otp",
+								"value": "",
+								"description": "This is optional, automatically asked if your user activate 2fa via email",
+								"disabled": true
+							},
+							{
+								"key": "x-ga-otp",
+								"value": "",
+								"description": "This is optional, automatically asked if your user activate 2fa via authenticator",
+								"disabled": true
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n\t\"username\":\"\", // required, strict validation, alphanumeric, dot, underscore, plus, lowercase, minLength 3 or maxLength 64\n\t\"email\":\"\", // required, strict validation, lowercase email format\n\t\"gravatar\":\"\" // this is an url profile picture that you get from google sign in\n}"
+						},
+						"url": {
+							"raw": "http://localhost:3000/api/oauth/google",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"oauth",
+								"google"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Oauth Apple",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Access-Token",
+								"value": "",
+								"description": "This is a Token that you get from Request Token"
+							},
+							{
+								"key": "x-email-otp",
+								"value": "",
+								"description": "This is optional, automatically asked if your user activate 2fa via email",
+								"disabled": true
+							},
+							{
+								"key": "x-ga-otp",
+								"value": "",
+								"description": "This is optional, automatically asked if your user activate 2fa via authenticator",
+								"disabled": true
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n\t\"username\":\"\", // required, strict validation, alphanumeric, dot, underscore, plus, lowercase, minLength 3 or maxLength 64\n\t\"email\":\"\" // required, strict validation, lowercase email format\n}"
+						},
+						"url": {
+							"raw": "http://localhost:3000/api/oauth/apple",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"oauth",
+								"apple"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "2FA",
+			"item": [
+				{
+					"name": "Email",
+					"item": [
+						{
+							"name": "Update Status 2FA Email",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									},
+									{
+										"key": "X-Token",
+										"value": "",
+										"description": "This is a JWT Token that you get from login response"
+									},
+									{
+										"key": "x-email-otp",
+										"value": "",
+										"description": "This is optional, automatically asked to verify otp code",
+										"disabled": true
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n\t\"status\": 0 // 1 is active, 0 is inactive\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:3000/api/user/2fa/email/status/update",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "3000",
+									"path": [
+										"api",
+										"user",
+										"2fa",
+										"email",
+										"status",
+										"update"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Resend OTP Code",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "X-Token",
+										"value": "",
+										"description": "This is a JWT Token that you get from login response"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:3000/api/user/2fa/email/resend",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "3000",
+									"path": [
+										"api",
+										"user",
+										"2fa",
+										"email",
+										"resend"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Resend OTP Code Public",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Accept",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"username\": \"\" // required, strict validation, alphanumeric, dot, underscore, plus, lowercase, minLength 3 or maxLength 64\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:3000/api/user/2fa/email/resend/public",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "3000",
+									"path": [
+										"api",
+										"user",
+										"2fa",
+										"email",
+										"resend",
+										"public"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Reset 2FA Email for Member",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "X-Token",
+										"value": "",
+										"description": "This is a JWT Token that you get from login response"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:3000/api/user/2fa/email/reset",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "3000",
+									"path": [
+										"api",
+										"user",
+										"2fa",
+										"email",
+										"reset"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "GA",
+					"item": [
+						{
+							"name": "Generate",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "X-Token",
+										"value": "",
+										"description": "This is a JWT Token that you get from login response"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:3000/api/user/2fa/ga/generate",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "3000",
+									"path": [
+										"api",
+										"user",
+										"2fa",
+										"ga",
+										"generate"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Activation",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Accept",
+										"value": "application/json"
+									},
+									{
+										"key": "X-Token",
+										"value": "",
+										"description": "This is a JWT Token that you get from login response"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"secret\": \"\", // the secret code generated using random base32 characters with 32 length\n    \"otp_code\": \"\" // the otp code generated from authenticator using secret above for verification\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:3000/api/user/2fa/ga/activation",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "3000",
+									"path": [
+										"api",
+										"user",
+										"2fa",
+										"ga",
+										"activation"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Update Status 2FA",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									},
+									{
+										"key": "X-Token",
+										"value": "",
+										"description": "This is a JWT Token that you get from login response"
+									},
+									{
+										"key": "x-ga-otp",
+										"value": "",
+										"description": "This is optional, automatically asked to verify otp code",
+										"disabled": true
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n\t\"status\": 0, // 1 is active, 0 is inactive\n    \"otp_code\": \"\" // otp code generated from authenticator app for verification\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:3000/api/user/2fa/ga/status/update",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "3000",
+									"path": [
+										"api",
+										"user",
+										"2fa",
+										"ga",
+										"status",
+										"update"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Reset 2FA GA for Member",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "X-Token",
+										"value": "",
+										"description": "This is a JWT Token that you get from login response"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:3000/api/user/2fa/ga/reset",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "3000",
+									"path": [
+										"api",
+										"user",
+										"2fa",
+										"ga",
+										"reset"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "OTP Information",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "X-Token",
+								"value": "",
+								"description": "This is a JWT Token that you get from login response"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3000/api/user/2fa/info",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"user",
+								"2fa",
+								"info"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Reset 2FA for Admin",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							},
+							{
+								"key": "X-Token",
+								"value": "",
+								"description": "This is a JWT Token that you get from login response"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"username\": \"\" // required, strict validation, alphanumeric, dot, underscore, plus, lowercase, minLength 3 or maxLength 64\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:3000/api/user/2fa/reset/all",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "3000",
+							"path": [
+								"api",
+								"user",
+								"2fa",
+								"reset",
+								"all"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Log",
+			"item": [
+				{
+					"name": "Webhook",
+					"item": [
+						{
+							"name": "Admin",
+							"item": [
+								{
+									"name": "Get Log Webhook List",
+									"request": {
+										"method": "POST",
+										"header": [
+											{
+												"key": "Content-Type",
+												"value": "application/json"
+											},
+											{
+												"key": "X-Token",
+												"value": "",
+												"description": "This is a JWT Token that you get from login response"
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\n    \"key\": \"\", // this is a sso key\n\t\"search\": \"\",\n\t\"last_created_at\": 0, // when you set 0, this will display descending last data, you can set with the value \"created_at\" from the last row of its data to show the next data (loadmore)\n\t\"limit\": 10\n}"
+										},
+										"url": {
+											"raw": "http://localhost:3000/api/master/log/webhook/list",
+											"protocol": "http",
+											"host": [
+												"localhost"
+											],
+											"port": "3000",
+											"path": [
+												"api",
+												"master",
+												"log",
+												"webhook",
+												"list"
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "Delete Log Webhook By ID",
+									"request": {
+										"method": "POST",
+										"header": [
+											{
+												"key": "Content-Type",
+												"value": "application/json"
+											},
+											{
+												"key": "X-Token",
+												"value": "",
+												"description": "This is a JWT Token that you get from login response"
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\n    \"event_id\": \"\" // this is an event id\n}"
+										},
+										"url": {
+											"raw": "http://localhost:3000/api/master/log/webhook/delete",
+											"protocol": "http",
+											"host": [
+												"localhost"
+											],
+											"port": "3000",
+											"path": [
+												"api",
+												"master",
+												"log",
+												"webhook",
+												"delete"
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "Delete All Log Webhook By Key",
+									"request": {
+										"method": "POST",
+										"header": [
+											{
+												"key": "Content-Type",
+												"value": "application/json"
+											},
+											{
+												"key": "X-Token",
+												"value": "",
+												"description": "This is a JWT Token that you get from login response"
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\n    \"event_key\": \"\" // this is a sso key\n}"
+										},
+										"url": {
+											"raw": "http://localhost:3000/api/master/log/webhook/delete/all",
+											"protocol": "http",
+											"host": [
+												"localhost"
+											],
+											"port": "3000",
+											"path": [
+												"api",
+												"master",
+												"log",
+												"webhook",
+												"delete",
+												"all"
+											]
+										}
+									},
+									"response": []
+								}
+							]
+						},
+						{
+							"name": "Member",
+							"item": [
+								{
+									"name": "Get Log Webhook List",
+									"request": {
+										"method": "POST",
+										"header": [
+											{
+												"key": "Content-Type",
+												"value": "application/json"
+											},
+											{
+												"key": "X-Token",
+												"value": "",
+												"description": "This is a JWT Token that you get from login response"
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\n    \"key\": \"\", // this is a sso key\n\t\"search\": \"\",\n\t\"last_created_at\": 0, // when you set 0, this will display descending last data, you can set with the value \"created_at\" from the last row of its data to show the next data (loadmore)\n\t\"limit\": 10\n}"
+										},
+										"url": {
+											"raw": "http://localhost:3000/api/log/webhook/list",
+											"protocol": "http",
+											"host": [
+												"localhost"
+											],
+											"port": "3000",
+											"path": [
+												"api",
+												"log",
+												"webhook",
+												"list"
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "Delete Log Webhook By ID",
+									"request": {
+										"method": "POST",
+										"header": [
+											{
+												"key": "Content-Type",
+												"value": "application/json"
+											},
+											{
+												"key": "X-Token",
+												"value": "",
+												"description": "This is a JWT Token that you get from login response"
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\n    \"event_id\": \"\" // this is an event id\n}"
+										},
+										"url": {
+											"raw": "http://localhost:3000/api/log/webhook/delete",
+											"protocol": "http",
+											"host": [
+												"localhost"
+											],
+											"port": "3000",
+											"path": [
+												"api",
+												"log",
+												"webhook",
+												"delete"
+											]
+										}
+									},
+									"response": []
+								},
+								{
+									"name": "Delete All Log Webhook By Key",
+									"request": {
+										"method": "POST",
+										"header": [
+											{
+												"key": "Content-Type",
+												"value": "application/json"
+											},
+											{
+												"key": "X-Token",
+												"value": "",
+												"description": "This is a JWT Token that you get from login response"
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\n    \"event_key\": \"\" // this is an event key\n}"
+										},
+										"url": {
+											"raw": "http://localhost:3000/api/log/webhook/delete/all",
+											"protocol": "http",
+											"host": [
+												"localhost"
+											],
+											"port": "3000",
+											"path": [
+												"api",
+												"log",
+												"webhook",
+												"delete",
+												"all"
+											]
+										}
+									},
+									"response": []
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "Login User",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "Access-Token",
+						"value": "",
+						"description": "Since v1.5.0, access token is mandatory",
+						"type": "text"
+					},
+					{
+						"key": "x-email-otp",
+						"value": "",
+						"description": "This is optional, automatically asked if your user activate 2fa via email",
+						"disabled": true
+					},
+					{
+						"key": "x-ga-otp",
+						"value": "",
+						"description": "This is optional, automatically asked if your user activate 2fa via authenticator",
+						"disabled": true
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n\t\"username\":\"\", // required, alphanumeric, dot, underscore, plus, lowercase, minLength 3 or maxLength 64\n\t\"password\":\"\" // minLength 6 and maxLength 20\n}"
+				},
+				"url": {
+					"raw": "http://localhost:3000/api/user/login",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3000",
+					"path": [
+						"api",
+						"user",
+						"login"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Register User",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n\t\"username\":\"\",  // required, strict validation, alphanumeric, dot, underscore, plus, lowercase, minLength 3 or maxLength 64\n\t\"email\":\"\",  // required, strict validation, lowercase email format\n\t\"password\":\"\"  // required, minLength 6 & maxLength 20\n}"
+				},
+				"url": {
+					"raw": "http://localhost:3000/api/user/register",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3000",
+					"path": [
+						"api",
+						"user",
+						"register"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Activation User",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{ \n\t\"id\": \"\" // You will get an activation id from email\n}"
+				},
+				"url": {
+					"raw": "http://localhost:3000/api/user/activation",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3000",
+					"path": [
+						"api",
+						"user",
+						"activation"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Verify Token",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "X-Token",
+						"value": "",
+						"description": "This is a JWT Token that you get from login response"
+					}
+				],
+				"url": {
+					"raw": "http://localhost:3000/api/auth/verify",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3000",
+					"path": [
+						"api",
+						"auth",
+						"verify"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Check Username",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:3000/api/user/check-username/<username>",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3000",
+					"path": [
+						"api",
+						"user",
+						"check-username",
+						"<username>"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Check Email",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:3000/api/user/check-email/<email-address>",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3000",
+					"path": [
+						"api",
+						"user",
+						"check-email",
+						"<email-address>"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Generate Reset Password",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"email\": \"\"\n}"
+				},
+				"url": {
+					"raw": "http://localhost:3000/api/user/generate-reset-password",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3000",
+					"path": [
+						"api",
+						"user",
+						"generate-reset-password"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Reset Password",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{ \n\t\"id\":\"\", // you will get id from email, you have to generate reset password to get id\n\t\"password\": \"\" // new password\n}"
+				},
+				"url": {
+					"raw": "http://localhost:3000/api/user/reset-password",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3000",
+					"path": [
+						"api",
+						"user",
+						"reset-password"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get User Profile",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:3000/api/user/profile/<username>",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3000",
+					"path": [
+						"api",
+						"user",
+						"profile",
+						"<username>"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Send Email",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n\t\"name\": \"\",\n\t\"email\": \"\",\n\t\"subject\": \"\",\n\t\"message\": \"\"\n    // tag: \"\", // optional, you can add tag on title email\n    // \"reply_to\": \"\" // optional\n}"
+				},
+				"url": {
+					"raw": "http://localhost:3000/api/sendmail",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3000",
+					"path": [
+						"api",
+						"sendmail"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}

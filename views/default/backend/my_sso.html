@@ -1,0 +1,796 @@
+<% layout('_layout.html') %>
+<main class="main-content position-relative border-radius-lg ">
+    <%~ include('_navbar.html', it) %>
+
+    <div class="container-fluid py-4">
+      <div class="row">
+        <div class="col-12">
+          <div class="card mb-4">
+            <div class="card-header pb-0">
+              <h6><%=it.title%></h6>
+              <div id="message"></div>
+              <div class="row justify-content-between">
+                <div class="col-md-6">
+                  <button onclick="openModal('modalAdd')" class="btn btn-icon btn-3 btn-primary" type="button">
+                    <span class="btn-inner--icon"><i class="ni ni-fat-add"></i></span>
+                    <span class="btn-inner--text">Add</span>
+                  </button>
+                  <button onclick="exportData()" class="btn btn-icon btn-3 btn-primary" type="button">
+                    <span class="btn-inner--text">Export</span>
+                    <span class="btn-inner--icon ms-1"><i class="ni ni-cloud-download-95"></i></span>
+                  </button>
+                </div>
+                <div class="col-md-6">
+                  <div class="row justify-content-end">
+                    <div class="col-md-5">
+                      <div class="form-group">
+                        <div class="input-group mb-4">
+                          <span class="input-group-text"><i class="ni ni-zoom-split-in"></i></span>
+                          <input id="search" class="form-control" placeholder="name / key" type="text">
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="card-body px-0 pt-0 pb-2">
+              <div id="datatable"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <%~ include('_footer.html', it) %>
+    </div>
+  </main>
+
+  <!-- Modal Add Start -->
+  <div class="modal fade" id="modalAdd" tabindex="-1" aria-labelledby="modalAddLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="modalAddLabel">Add SSO</h5>
+          <button type="button" class="btn-close bg-secondary" style="margin:-0.5rem -0.5rem 0.5rem auto;" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div id="add-message"></div>
+          <div class="form-group">
+            <label for="name">Name</label>
+            <input type="text" class="form-control" id="name" placeholder="">
+            <small class="invalid-feedback" id="name-error"></small>
+          </div>
+          <div class="form-group">
+            <label for="callback_url">Callback Url</label>
+            <input type="text" class="form-control" id="callback_url" placeholder="https://your_domain.com/callback">
+            <small class="invalid-feedback" id="callback_url-error"></small>
+          </div>
+          <div class="form-group">
+            <label for="webhook_url">Webhook Url</label>
+            <input type="text" class="form-control" id="webhook_url" placeholder="https://your_domain.com/webhook">
+            <small class="invalid-feedback" id="webhook_url-error"></small>
+          </div>
+          <div class="form-group">
+            <label for="mode_strict">Mode Strict</label>
+            <select id="mode_strict" class="form-control">
+              <option value="0">Inactive</option>
+              <option value="1">Active</option>
+            </select>
+            <small class="invalid-feedback" id="mode_strict-error"></small>
+          </div>
+          <div class="form-group">
+            <label for="whitelist">Whitelist</label>
+            <div class="input-group">
+              <input id="whitelist" type="text" class="form-control" style="height: 43px;" placeholder="Example: http://yourdomain.com:8080" aria-label="http://yourdomain.com:8080" aria-describedby="btnAddWhitelist">
+              <button class="btn btn-outline-secondary" type="button" style="margin-bottom: 0rem;border-left: solid 1px #8392ab !important;border-right: solid 1px #8392ab !important;" id="btnAddWhitelist" onclick="submitAddWhitelist('add')">Add</button>
+            </div>
+            <small id="whitelist-error"></small>
+          </div>
+          <div id="whitelist_data"></div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+          <button onclick="submitAdd(this)" type="button" class="btn btn-primary">Submit</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Modal Add End -->
+
+  <!-- Modal Edit Start -->
+  <div class="modal fade" id="modalEdit" tabindex="-1" aria-labelledby="modalEditLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="modalEditLabel">Edit SSO</h5>
+          <button type="button" class="btn-close bg-secondary" style="margin:-0.5rem -0.5rem 0.5rem auto;" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div id="edit-message"></div>
+          <div class="form-group" hidden>
+            <label for="id-edit">ID</label>
+            <input type="text" class="form-control" id="id-edit" placeholder="">
+            <small class="invalid-feedback" id="id-edit-error"></small>
+          </div>
+          <div class="form-group">
+            <label for="name-edit">Name</label>
+            <input type="text" class="form-control" id="name-edit" placeholder="">
+            <small class="invalid-feedback" id="name-edit-error"></small>
+          </div>
+          <div class="form-group">
+            <label for="callback_url-edit">Callback Url</label>
+            <input type="text" class="form-control" id="callback_url-edit" placeholder="https://your_domain.com/callback">
+            <small class="invalid-feedback" id="callback_url-edit-error"></small>
+          </div>
+          <div class="form-group">
+            <label for="webhook_url-edit">Webhook Url</label>
+            <input type="text" class="form-control" id="webhook_url-edit" placeholder="https://your_domain.com/webhook">
+            <small class="invalid-feedback" id="webhook_url-edit-error"></small>
+          </div>
+          <div class="form-group">
+            <label for="mode_strict-edit">Mode Strict</label>
+            <select id="mode_strict-edit" class="form-control">
+              <option value="0">Inactive</option>
+              <option value="1">Active</option>
+            </select>
+            <small class="invalid-feedback" id="mode_strict-edit-error"></small>
+          </div>
+          <div class="form-group">
+            <label for="whitelist-edit">Whitelist</label>
+            <div class="input-group">
+              <input id="whitelist-edit" type="text" class="form-control" style="height: 43px;" placeholder="Example: http://yourdomain.com:8080" aria-label="http://yourdomain.com:8080" aria-describedby="btnEditWhitelist">
+              <button class="btn btn-outline-secondary" type="button" style="margin-bottom: 0rem;border-left: solid 1px #8392ab !important;border-right: solid 1px #8392ab !important;" id="btnEditWhitelist" onclick="submitAddWhitelist('edit')">Add</button>
+            </div>
+            <small id="whitelist-edit-error"></small>
+          </div>
+          <div id="whitelist_data_edit"></div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+          <button onclick="submitEdit(this)" type="button" class="btn btn-primary">Submit</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Modal Edit End -->
+  <%~ include('_global_modal.html', it) %>
+  <%~ include('_global_js.html', it) %>
+  <script>
+    var formWL1 = new FormValidation();
+    var formWL2 = new FormValidation();
+
+    formWL1.rules({
+      whitelist: {
+        required: false,
+        trim: false,
+        message: 'Wrong format url!',
+        method: function(element) {
+          const pattern = new RegExp('^(https?:\\/\\/)' + // protocol
+            '((([a-z\\d]([a-z\\d-]*[a-z\\d])*)\\.)*[a-z\\d]([a-z\\d-]*[a-z\\d])*|localhost|' + // domain name, subdomains, or localhost
+            '((\\d{1,3}\\.){3}\\d{1,3}))' + // OR ip (v4) address
+            '(\\:\\d+)?$', 'i'); // optional port
+          return pattern.test(element.value);
+        },
+        errorPlace:'whitelist-error',
+        errorAddClass: {
+          whitelist:'is-invalid',
+          'whitelist-error':'text-danger',
+        }
+      },
+    });
+
+    formWL2.rules({
+      'whitelist-edit': {
+        required: false,
+        trim: false,
+        message: 'Wrong format url!',
+        method: function(element) {
+          const pattern = new RegExp('^(https?:\\/\\/)' + // protocol
+            '((([a-z\\d]([a-z\\d-]*[a-z\\d])*)\\.)*[a-z\\d]([a-z\\d-]*[a-z\\d])*|localhost|' + // domain name, subdomains, or localhost
+            '((\\d{1,3}\\.){3}\\d{1,3}))' + // OR ip (v4) address
+            '(\\:\\d+)?$', 'i'); // optional port
+          return pattern.test(element.value);
+        },
+        errorPlace:'whitelist-edit-error',
+        errorAddClass: {
+          'whitelist-edit':'is-invalid',
+          'whitelist-edit-error':'text-danger',
+        }
+      },
+    });
+
+    let whitelist_data = store({
+      list: []
+    });
+
+    let whitelist_data_edit = store({
+      list: []
+    });
+
+    function whitelistAddTemplate() {
+      let dom = '<p style="max-height: 200px;height:auto;overflow-y:auto">';
+      dom += `${whitelist_data.list.map(function(item, index) {
+        return `<span><i class="fa fa-close text-danger me-2" style="cursor:pointer" onclick="delAddWhitelist('add', '${index}')"></i>${item}</span><br />`;
+      }).join('')}`;
+      dom += '</p>';
+      return dom;
+    }
+
+    function whitelistEditTemplate() {
+      let dom = '<p style="max-height: 200px;height:auto;overflow-y:auto">';
+      dom += `${whitelist_data_edit.list.map(function(item, index) {
+        return `<span><i class="fa fa-close text-danger me-2" style="cursor:pointer" onclick="delAddWhitelist('edit', '${index}')"></i>${item}</span><br />`;
+      }).join('')}`;
+      dom += '</p>';
+      return dom;
+    }
+
+    component('#whitelist_data', whitelistAddTemplate, {events: true});
+    component('#whitelist_data_edit', whitelistEditTemplate, {events: true});
+
+    function submitAddWhitelist(section) {
+      switch(section) {
+        case 'add':
+          if(Dom.id('whitelist').value !== '') {
+            if(formWL1.validate().isValid()) {
+              whitelist_data.list.push(Dom.id('whitelist').value);
+            }
+          }
+          break;
+        case 'edit':
+          if(Dom.id('whitelist-edit').value !== '') {
+            if(formWL2.validate().isValid()) {
+              whitelist_data_edit.list.push(Dom.id('whitelist-edit').value);
+            }
+          }
+          break;
+      }
+    }
+
+    function delAddWhitelist(section, index) {
+      switch(section) {
+        case 'add':
+          whitelist_data.list.splice(index, 1);
+          break;
+        case 'edit':
+          whitelist_data_edit.list.splice(index, 1);
+          break;
+      }
+    }
+
+    let datatable = store({
+      list: [],
+      message: 'No records found.',
+      loadmore: 0,
+      limit: 10,
+      last_created_at: 0,
+      totalRecord: 0
+    });
+
+    function datatableTemplate() {
+      var dom = `<div class="table-responsive p-0">
+        <table class="table align-items-center mb-0">
+          <thead>
+            <tr>
+              <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7 ps-2">Name</th>
+              <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7 ps-2">Key</th>
+              <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7 ps-2">Callback Url</th>
+              <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7 ps-2">Webhook Url</th>
+              <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7 ps-2">Mode Strict</th>
+              <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7 ps-2">Whitelist</th>
+              <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7 ps-2">SSO Url</th>
+              <th class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">Created at</th>
+              <th class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">Modified at</th>
+              <th class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">Status</th>
+              <th class="text-secondary opacity-7"></th>
+            </tr>
+          </thead>
+          <tbody>`;
+      if (datatable.list.length > 0) {
+        dom += `${datatable.list.map(function(item, index) {
+          return `<tr>
+            <td class="align-middle">
+              <span class="text-secondary text-xs font-weight-bold">${item.name}</span>
+            </td>
+            <td class="align-middle">
+              <span class="text-secondary text-xs font-weight-bold">${item.key}</span>
+            </td>
+            <td class="align-middle">
+              <span class="text-secondary text-xs font-weight-bold">${item.callback_url}</span>
+            </td>
+            <td class="align-middle">
+              <span class="text-secondary text-xs font-weight-bold">${item.webhook_url}</span>
+            </td>
+            <td class="align-middle">
+              <span class="text-secondary text-xs font-weight-bold">${(
+                item.mode_strict ?
+                '<span class="badge bg-gradient-success">Active</span>'
+                :
+                '<span class="badge bg-gradient-secondary">Inactive</span>'
+              )}</span>
+            </td>
+            <td class="align-middle">
+              <span class="text-secondary text-xs font-weight-bold"><ul style="margin-bottom: 0px">${item.whitelist.map(function(urls) {
+                return `<li>${urls}</li>`;
+              }).join('')}</ul></span>
+            </td>
+            <td class="align-middle">
+              <span class="text-secondary text-xs font-weight-bold">${item.sso_url}</span>
+            </td>
+            <td class="align-middle text-center">
+              <span class="text-secondary text-xs font-weight-bold">${moment(item.created_at).format('YYYY-MM-DD HH:mm')}</span>
+            </td>
+            <td class="align-middle text-center">
+              <span class="text-secondary text-xs font-weight-bold">${moment(item.modified_at).format('YYYY-MM-DD HH:mm')}</span>
+            </td>
+            <td class="align-middle text-center text-sm">
+              <div class="form-check form-switch justify-content-center">
+                <input class="form-check-input" type="checkbox" onclick="setStatus('${item.id}')" id="status-${item.id}" ${(item.status ? 'checked' : '')}>
+                <label class="form-check-label" for="status-${item.id}"></label>
+              </div>
+            </td>
+            <td class="align-middle">
+              <a href="javascript:;" title="Regenerate Key" onclick="regenerate('${item.id}')" class="text-secondary font-weight-bold text-xs" style="cursor:pointer;">
+                <i class="fa fa-sync-alt fa-2x text-primary"></i>
+              </a> | <a href="javascript:;" title="Edit" onclick="openModal('modalEdit','${item.id}')" class="text-secondary font-weight-bold text-xs" style="cursor:pointer;">
+                <i class="fa fa-edit fa-2x"></i>
+              </a> | <a href="javascript:;" title="Delete" onclick="submitDelete('${item.id}')" class="text-secondary font-weight-bold text-xs" style="cursor:pointer;">
+                <i class="fa fa-trash-alt fa-2x text-danger"></i>
+              </a>
+              ${(
+                item.webhook_url !== ''
+                ?
+                `<button type="button" style="margin-bottom: 0.3rem;" class="btn btn-sm btn-secondary ms-2 me-2" onclick="location.href='/my-sso-log-webhook?key=${item.key}'">View Log Webhook</button>`
+                :
+                ''
+              )}
+            </td>
+          </tr>`;
+        }).join('')}`;
+      } else {
+        dom += `<tr>
+            <td colspan="100%">
+              <div class="text-center">
+                ${datatable.message}
+              </div>
+            </td>
+          </tr>`;
+      }
+      dom += `</tbody>
+          </table>
+          <hr>
+          <div class="col-md-12 text-center">
+            <p class="text-sm">Total records found: ${datatable.totalRecord}</p>
+          ${datatable.loadmore > 0 ? `<button onclick="loadmore()" class="btn btn-sm btn-outline-primary">Loadmore</button>` : ''}
+          </div>
+        </div>`;
+      return dom;
+    }
+
+    component('#datatable', datatableTemplate, {events: true});
+
+    // modal add
+    const modalAdd = new bootstrap.Modal(Dom.id('modalAdd'), {
+      keyboard: false
+    });
+    // modal edit
+    const modalEdit = new bootstrap.Modal(Dom.id('modalEdit'), {
+      keyboard: false
+    });
+
+    function openModal(name, param) {
+      switch (name) {
+        case 'modalAdd':
+          modalAdd.show();
+          cleanup('add');
+          break;
+        case 'modalEdit':
+          modalEdit.show();
+          cleanup('edit');
+          const list = getList(param);
+          if (list.length > 0) {
+            const item = list[0];
+            Dom.id('id-edit').value = item.id;
+            Dom.id('name-edit').value = item.name;
+            Dom.id('callback_url-edit').value = item.callback_url;
+            Dom.id('webhook_url-edit').value = item.webhook_url;
+            Dom.id('mode_strict-edit').value = item.mode_strict;
+            whitelist_data_edit.list = [...item.whitelist];
+          }
+          break;
+      }
+    }
+
+    function getList(id) {
+      const nosql = new FlyJson();
+      return nosql.set(datatable.list).where('id', '==', id).exec();
+    }
+
+    function cleanup(section) {
+      switch (section) {
+        case 'add':
+          Dom.id('add-message').innerHTML = '';
+          Dom.id('name').value = '';
+          Dom.id('callback_url').value = '';
+          Dom.id('webhook_url').value = '';
+          Dom.id('whitelist').value = '';
+          whitelist_data.list = [];
+          break;
+        case 'edit':
+          Dom.id('edit-message').innerHTML = '';
+          Dom.id('id-edit').value = '';
+          Dom.id('name-edit').value = '';
+          Dom.id('callback_url-edit').value = '';
+          Dom.id('webhook_url-edit').value = '';
+          Dom.id('whitelist-edit').value = '';
+          whitelist_data_edit.list = [];
+          break;
+      }
+    }
+
+    function submitAdd(e) {
+      if(form1.validate().isValid()) {
+        e.disabled = true;
+        _ajax({
+          method: 'post',
+          url: '<% it.baseUrl %>/api/sso/add',
+          headers: {
+            'content-type': 'application/json',
+            'x-token': getToken()
+          },
+          data: {
+            name: Dom.id('name').value,
+            callback_url: Dom.id('callback_url').value,
+            webhook_url: Dom.id('webhook_url').value,
+            mode_strict: Dom.id('mode_strict').value,
+            whitelist: whitelist_data.list
+          }
+        }, function(err, res) {
+          e.disabled = false;
+          if(err) return sendAlert('add-message', 'danger', err);
+          if(res && res.success) {
+            cleanup('add');
+            sendAlert('add-message', 'success', res.message);
+            reload();
+          } else {
+            sendAlert('add-message', 'danger', res.message);
+          }
+        });
+      }
+    }
+
+    function submitEdit(e) {
+      if(form2.validate().isValid()) {
+        e.disabled = true;
+        _ajax({
+          method: 'post',
+          url: '<% it.baseUrl %>/api/sso/update',
+          headers: {
+            'content-type': 'application/json',
+            'x-token': getToken()
+          },
+          data: {
+            id: Dom.id('id-edit').value,
+            name: Dom.id('name-edit').value,
+            callback_url: Dom.id('callback_url-edit').value,
+            webhook_url: Dom.id('webhook_url-edit').value,
+            mode_strict: Dom.id('mode_strict-edit').value,
+            whitelist: whitelist_data_edit.list
+          }
+        }, function(err, res) {
+          e.disabled = false;
+          if(err) return sendAlert('edit-message', 'danger', err);
+          if(res && res.success) {
+            sendAlert('edit-message', 'success', res.message);
+            reload();
+          } else {
+            sendAlert('edit-message', 'danger', res.message);
+          }
+        });
+      }
+    }
+
+    function submitDelete(id) {
+      confirmation('Are you sure?', 'Once it deleted, you can\'t get it back!', function () {
+        _ajax({
+          method: 'post',
+          url: '<% it.baseUrl %>/api/sso/delete',
+          headers: {
+            'content-type': 'application/json',
+            'x-token': getToken()
+          },
+          data: {
+            id: id
+          }
+        }, function(err, res) {
+          if(err) return sendAlert('message', 'danger', err);
+          if(res && res.success) {
+            sendAlert('message', 'success', res.message);
+            reload();
+          } else {
+            sendAlert('message', 'danger', res.message);
+          }
+        });
+      });
+    }
+
+    function regenerate(id) {
+      confirmation('Are you sure?', 'Once it regenerated, you can\'t get it back!', function () {
+        _ajax({
+          method: 'post',
+          url: '<% it.baseUrl %>/api/sso/generate-key',
+          headers: {
+            'content-type': 'application/json',
+            'x-token': getToken()
+          },
+          data: {
+            id: id
+          }
+        }, function(err, res) {
+          if(err) return sendAlert('message', 'danger', err);
+          if(res && res.success) {
+            sendAlert('message', 'success', res.message);
+            reload();
+          } else {
+            sendAlert('message', 'danger', res.message);
+          }
+        });
+      });
+    }
+
+    function setStatus(id) {
+      _ajax({
+        method: 'post',
+        url: '<% it.baseUrl %>/api/sso/set-status',
+        headers: {
+          'content-type': 'application/json',
+          'x-token': getToken()
+        },
+        data: {
+          id: id,
+          status: (Dom.id('status-'+id).checked ? 1 : 0)
+        }
+      }, function(err, res) {
+        if(err) {
+          sendAlert('message', 'danger', err);
+          Dom.id('status-'+id).checked = !Dom.id('status-'+id).checked;
+          return;
+        }
+
+        if(res && res.success) {
+          // do nothing
+        } else {
+          sendAlert('message', 'danger', res.message);
+          Dom.id('status-'+id).checked = !Dom.id('status-'+id).checked;
+        }
+      });
+    }
+
+    // Export CSV
+    function _restructure(objData) {
+      var newdata = [];
+      newdata.push({
+        "No": "No",
+        "Name": "Name",
+        "Key": "Key",
+        "Callback Url": "Callback Url",
+        "Webhook Url": "Webhook Url",
+        "Mode Strict": "Mode Strict",
+        "Whitelist": "Whitelist",
+        "SSO Url": "SSO Url",
+        "Status": "Status",
+        "Created at": "Created at",
+        "Modified at": "Modified at"
+      });
+      for (var i=0; i<objData.length;i++) {
+        newdata.push({
+          "No": (i+1),
+          "Name": objData[i].name,
+          "Key": objData[i].key,
+          "Callback Url": objData[i].callback_url,
+          "Webhook Url": objData[i].webhook_url,
+          "Mode Strict": (objData[i].mode_strict? 'Active': 'Inactive'),
+          "Whitelist": objData[i].whitelist.map(function(urls) { return urls}).join(', '),
+          "SSO Url": objData[i].sso_url,
+          "Status": (objData[i].status ?'active':'suspended'),
+          "Created at": moment(objData[i].created_at).format('YYYY-MM-DD HH:mm:ss'),
+          "Modified at": moment(objData[i].modified_at).format('YYYY-MM-DD HH:mm:ss')
+        });
+      }
+      return newdata;
+    }
+
+    function _convertToCSV(objArray) {
+      var array = typeof objArray != 'object' ? JSON.parse(objArray) : objArray;
+      var str = '';
+
+      for (var i = 0; i < array.length; i++) {
+        var line = '';
+        for (var index in array[i]) {
+          if (line != '') line += ',';
+          line += JSON.stringify(array[i][index]);
+        }
+        str += line + '\r\n';
+      }
+
+      return str;
+    }
+
+    function exportData() {
+        _export_csv(datatable.list, 'Report_SSO_'+moment(Date.now()).format('YYYY-MM-DD')+'.csv');
+    }
+
+    function _export_csv(objData, filename) {
+        var csv_string = _convertToCSV(_restructure(objData));
+        var link = document.createElement('a');
+        link.style.display = 'none';
+        link.setAttribute('target', '_blank');
+        link.setAttribute('href', 'data:text/csv;charset=utf-8,' + encodeURIComponent(csv_string));
+        link.setAttribute('download', filename);
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+    }
+
+    // validation
+    var form1 = new FormValidation();
+    form1.rules({
+      name: {
+        required:true,
+        message: 'Name must be min 3-50 chars',
+        minLength: 3,
+        maxLength: 50,
+        errorPlace:'name-error',
+        errorAddClass: {
+          name:'is-invalid'
+        }
+      },
+      callback_url: {
+        required:true,
+        message: 'Callback Url must be full path with protocol',
+        minLength: 11,
+        regex: /(ftp|http|https):\/\/(\w+:{0,1}\w*@)?(\S+)(:[0-9]+)?(\/|\/([\w#!:.?+=&%@!\-\/]))?/,
+        errorPlace:'callback_url-error',
+        errorAddClass: {
+          callback_url:'is-invalid'
+        }
+      },
+      webhook_url: {
+        required: false,
+        message: 'Webhook Url must be full path with protocol',
+        regex: /(ftp|http|https):\/\/(\w+:{0,1}\w*@)?(\S+)(:[0-9]+)?(\/|\/([\w#!:.?+=&%@!\-\/]))?/,
+        errorPlace:'webhook_url-error',
+        errorAddClass: {
+          webhook_url:'is-invalid'
+        }
+      }
+    });
+
+    var form2 = new FormValidation();
+    form2.rules({
+      'name-edit': {
+        required:true,
+        message: 'Name must be min 3-50 chars',
+        minLength: 3,
+        maxLength: 50,
+        errorPlace:'name-edit-error',
+        errorAddClass: {
+          'name-edit':'is-invalid'
+        }
+      },
+      'callback_url-edit': {
+        required:true,
+        message: 'Callback Url is required',
+        regex: /(ftp|http|https):\/\/(\w+:{0,1}\w*@)?(\S+)(:[0-9]+)?(\/|\/([\w#!:.?+=&%@!\-\/]))?/,
+        errorPlace:'callback_url-edit-error',
+        errorAddClass: {
+          'callback_url-edit':'is-invalid'
+        }
+      },
+      'webhook_url-edit': {
+        required: false,
+        message: 'Webhook Url is required',
+        regex: /(ftp|http|https):\/\/(\w+:{0,1}\w*@)?(\S+)(:[0-9]+)?(\/|\/([\w#!:.?+=&%@!\-\/]))?/,
+        errorPlace:'webhook_url-edit-error',
+        errorAddClass: {
+          'webhook_url-edit':'is-invalid'
+        }
+      }
+    });
+
+    function _getData(search, last_created_at, limit, _cb) {
+      last_created_at = (last_created_at === undefined ? 0 : last_created_at);
+      limit = (limit === undefined ? 10 : limit);
+      _ajax({
+        method: 'post',
+        url: '<% it.baseUrl %>/api/sso/list',
+        headers: {
+          'content-type': 'application/json',
+          'x-token': getToken()
+        },
+        data: {
+          "search": search,
+          "last_created_at": last_created_at,
+          "limit": limit
+        }
+      }, function(err, res) {
+        if(err) {
+          if (_cb && typeof _cb === 'function') {
+            return _cb(err, null);
+          }
+          console.log(err);
+          return false;
+        }
+        if (_cb && typeof _cb === 'function') {
+          return _cb(null, res);
+        }
+        return true;
+      });
+    }
+
+    function reload() {
+      datatable.list = [];
+      _getData(Dom.id('search').value.trim(), 0, datatable.limit, function(err, res) {
+        if(err) return console.log(err);
+        if(res && res.success) {
+          datatable.list = [...res.data];
+          datatable.loadmore = res.pagination.loadmore;
+          datatable.last_created_at = res.pagination.last_created_at;
+          datatable.limit = res.pagination.limit;
+          datatable.totalRecord = res.pagination.totalRecord;
+        }
+      });
+    }
+
+    function loadmore() {
+      _getData(Dom.id('search').value.trim(), datatable.last_created_at, datatable.limit, function(err, res) {
+        if(err) return console.log(err);
+        if(res && res.success) {
+          datatable.list = datatable.list.concat(res.data);
+          datatable.loadmore = res.pagination.loadmore;
+          datatable.last_created_at = res.pagination.last_created_at;
+          datatable.limit = res.pagination.limit;
+        }
+      });
+    }
+
+    // on load
+    document.addEventListener('DOMContentLoaded', function () {
+      loadListener();
+    }, false);
+
+    function loadListener() {
+      // fill the table
+      reload();
+
+      Dom.addListener(Dom.id('search'), Dom.Event.ON_KEYUP, delay(function(e) {
+        reload();
+      },1000));
+
+      // listen validation
+      Dom.addListener(Dom.id('name'), Dom.Event.ON_BLUR, function(e) {
+        form1.element(this.id).validate();
+      });
+      Dom.addListener(Dom.id('callback_url'), Dom.Event.ON_BLUR, function(e) {
+        form1.element(this.id).validate();
+      });
+      Dom.addListener(Dom.id('webhook_url'), Dom.Event.ON_BLUR, function(e) {
+        form1.element(this.id).validate();
+      });
+      Dom.addListener(Dom.id('name-edit'), Dom.Event.ON_BLUR, function(e) {
+        form2.element(this.id).validate();
+      });
+      Dom.addListener(Dom.id('callback_url-edit'), Dom.Event.ON_BLUR, function(e) {
+        form2.element(this.id).validate();
+      });
+      Dom.addListener(Dom.id('webhook_url-edit'), Dom.Event.ON_BLUR, function(e) {
+        form2.element(this.id).validate();
+      });
+
+      Dom.addListener(Dom.id('whitelist'), Dom.Event.ON_KEYUP, function(e) {
+        formWL1.element(this.id).validate();
+      });
+      Dom.addListener(Dom.id('whitelist-edit'), Dom.Event.ON_KEYUP, function(e) {
+        formWL2.element(this.id).validate();
+      });
+    }
+  </script>

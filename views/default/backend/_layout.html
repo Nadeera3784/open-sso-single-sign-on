@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <link rel="apple-touch-icon" sizes="76x76" href="<%=it.baseAssetsUrl%>/assets/default/img/apple-icon.png">
+  <link rel="icon" type="image/png" href="<%=it.baseAssetsUrl%>/assets/default/img/favicon.png">
+  <title><%=it.title%> - <%=it.siteName%></title>
+  <% if(it.meta_desc) { %>
+  <meta name="description" content="<%=it.meta_desc%>">
+  <% } %>
+  <%~ include('_header.html', it) %>
+</head>
+
+<body class="g-sidenav-show bg-gray-100">
+  <div class="min-height-300 bg-primary position-absolute w-100"></div>
+  <%~ include('_menu_aside.html', it) %>
+  <%~ it.body %>
+</body>
+
+</html>

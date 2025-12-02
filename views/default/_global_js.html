@@ -1,0 +1,89 @@
+<script>
+  // detect dark mode
+  if(localStorage.getItem('dark-mode')) {
+    var divswitch = document.getElementById('switch-light-dark');
+    if(localStorage.getItem('dark-mode') === 'true') {
+      divswitch.checked = true;
+      darkMode(true);
+    }
+  }
+  document.getElementById('switch-light-dark').addEventListener('change', function() {
+    darkMode(this.checked);
+  });
+</script>
+<!-- Core JS Files -->
+<script src="<%=it.baseAssetsUrl%>/assets/default/js/core/popper.min.js"></script>
+<script src="<%=it.baseAssetsUrl%>/assets/default/js/core/bootstrap.min.js"></script>
+<script src="<%=it.baseAssetsUrl%>/assets/vendor/axios-0.27.2/dist/axios.min.js"></script>
+<script src="<%=it.baseAssetsUrl%>/assets/vendor/reef-12.0.1/dist/reef.min.js"></script>
+<script src="<%=it.baseAssetsUrl%>/assets/vendor/moment-2.29.4/min/moment.min.js"></script>
+<script src="<%=it.baseAssetsUrl%>/assets/vendor/fly-json-odm-1.17.1/dist/flyjson.min.js"></script>
+<script src="<%=it.baseAssetsUrl%>/assets/vendor/native-form-validation-1.0.1/dist/formvalidation.js"></script>
+<script src="<%=it.baseAssetsUrl%>/assets/vendor/sweetalert-2.1.2/sweetalert.min.js"></script>
+<script src="<%=it.baseAssetsUrl%>/assets/default/js/helper.js"></script>
+<script src="<%=it.baseAssetsUrl%>/assets/default/js/dom.min.js"></script>
+<script src="<%=it.baseAssetsUrl%>/assets/default/js/argon-dashboard.min.js?v=2.0.3"></script>
+<% if(it.oauth.facebook.enable) { %>
+  <script async defer crossorigin="anonymous" src="https://connect.facebook.net/en_US/sdk.js"></script>
+  <script>
+    window.fbAsyncInit = function() {
+      FB.init({
+        appId      : '<%=it.oauth.facebook.appId%>',
+        cookie     : true,
+        xfbml      : true,
+        version    : 'v14.0'
+      });
+
+      FB.AppEvents.logPageView();
+
+    };
+
+    (function(d, s, id){
+       var js, fjs = d.getElementsByTagName(s)[0];
+       if (d.getElementById(id)) {return;}
+       js = d.createElement(s); js.id = id;
+       js.src = "https://connect.facebook.net/en_US/sdk.js";
+       fjs.parentNode.insertBefore(js, fjs);
+     }(document, 'script', 'facebook-jssdk'));
+  </script>
+<% } %>
+<script>
+  // Google Font
+  getCss('https://fonts.googleapis.com/css?family=Open+Sans:300,400,600,700');
+  // Font Awesome Icons
+  getCss('<%=it.baseAssetsUrl%>/assets/vendor/fontawesome-free-6.6.0-web/css/all.min.css');
+
+  let {store, component} = reef;
+
+  checkSession(function(err, status) {
+    if(err) return console.log(err);
+    if (status) {
+      Dom.id('special-page').innerHTML = `<ul class="navbar-nav d-lg-block d-none">
+        <li class="nav-item">
+          <a href="/my-profile" class="btn btn-sm mb-0 me-1 btn-primary">My Profile</a>
+        </li>
+      </ul>`;
+    }
+  });
+  document.getElementById('switch-light-dark').addEventListener('change', function() {
+    darkMode(this.checked);
+  });
+</script>
+<% if (it.tracker.googleAnalyticsID) { %>
+  <!-- Google Analytics -->
+    <script>
+        (function (i, s, o, g, r, a, m) {
+            i['GoogleAnalyticsObject'] = r;
+            i[r] = i[r] || function () {
+                (i[r].q = i[r].q || []).push(arguments)
+            }, i[r].l = 1 * new Date();
+            a = s.createElement(o),
+            m = s.getElementsByTagName(o)[0];
+            a.async = 1;
+            a.src = g;
+            m.parentNode.insertBefore(a, m)
+        })(window, document, 'script', '//www.google-analytics.com/analytics.js', 'ga');
+        ga('create', '<%=it.tracker.googleAnalyticsID%>', 'auto');
+        ga('send', 'pageview');
+    </script>
+<% } %>

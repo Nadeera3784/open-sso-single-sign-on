@@ -1,0 +1,965 @@
+<% layout('_layout.html') %>
+<main class="main-content  mt-0">
+    <section>
+      <div class="page-header min-vh-100">
+        <div class="container">
+          <div class="row">
+            <div class="col-xl-4 col-lg-5 col-md-7 d-flex flex-column mx-lg-0 mx-auto">
+              <div class="card card-plain">
+                <div class="card-header pb-0 text-start">
+                  <h4 class="font-weight-bolder">Sign In</h4>
+                  <p class="mb-0">Enter your username and password to sign in</p>
+                </div>
+                <div class="card-body">
+                  <div id="message"></div>
+                  <div class="row">
+                    <% if(it.oauth.google.enable) { %>
+                      <div class="col-lg-12 mb-2">
+                        <div id="buttonGoogleContainer" class="w-100">
+                          <div id="buttonGoogle" style="height:40px;"></div>
+                        </div>
+                      </div>
+                    <% } %>
+                  </div>
+                  <% if(it.oauth.apple.enable) { %>
+                    <div class="row">
+                      <div class="col-lg-12 mb-2">
+                        <div id="buttonAppleContainer" class="w-100">
+                          <div onclick="singInApple()" id="appleid-signin" style="height:40px;" data-color="white" data-type="sign-in" data-logo-size="small"></div>
+                        </div>
+                      </div>
+                    </div>
+                  <% } %>
+                  <% if(it.oauth.github.enable) { %>
+                    <div class="row">
+                      <div class="col-lg-12 mb-2">
+                        <div class="w-100">
+                          <button type="button" onclick="signInGithub()" id="github-signin" class="btn btn-white border w-100" style="height:40px;border-color:black !important;margin-bottom:0px;">
+                            <i class="fa fa-brands fa-github me-2"></i>
+                            Sign in with Github
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  <% } %>
+                  <% if(it.oauth.gitlab.enable) { %>
+                    <div class="row">
+                      <div class="col-lg-12 mb-2">
+                        <div class="w-100">
+                          <button type="button" onclick="signInGitlab()" id="gitlab-signin" class="btn btn-white border w-100" style="height:40px;border-color:darkorange !important;color:darkorange;margin-bottom:0px;">
+                            <i class="fa fa-brands fa-gitlab me-2"></i>
+                            Sign in with Gitlab
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  <% } %>
+                  <% if(it.oauth.facebook.enable) { %>
+                    <div class="row">
+                      <div class="col-lg-12 mb-2">
+                        <div class="w-100">
+                          <button type="button" onclick="signInFacebook()" id="facebook-signin" class="btn btn-white border w-100" style="height:40px;border-color:blue !important;color:blue;margin-bottom:0px;">
+                            <i class="fa fa-brands fa-facebook me-2"></i>
+                            Sign in with Facebook
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  <% } %>
+                  <% if(it.oauth.x.enable) { %>
+                    <div class="row">
+                      <div class="col-lg-12 mb-2">
+                        <div class="w-100">
+                          <button type="button" onclick="signInX()" id="x-signin" class="btn btn-white border w-100" style="height:40px;border-color:black !important;color:black;margin-bottom:0px;">
+                            <i class="fa fa-brands fa-square-x-twitter me-2"></i>
+                            Sign in with X
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  <% } %>
+                  <% if(it.oauth.entra.enable) { %>
+                    <div class="row">
+                      <div class="col-lg-12 mb-2">
+                        <div class="w-100">
+                          <button type="button" onclick="signInEntra()" id="entra-signin" class="btn btn-white border w-100" style="height:40px;max-width:375px;border-color:darkblue !important;color:darkblue;margin-bottom:0px;">
+                            <i class="fa fa-brands fa-microsoft me-2"></i>
+                            Sign in with Microsoft
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  <% } %>
+                  <hr>
+                  <form role="form">
+                    <div class="mb-3">
+                      <input id="username" type="text" class="form-control form-control-lg" placeholder="username" aria-label="Username">
+                      <small class="invalid-feedback" id="username-error"></small>
+                    </div>
+                    <div class="mb-3">
+                      <input id="password" type="password" class="form-control form-control-lg" placeholder="password" aria-label="Password">
+                      <small class="invalid-feedback" id="password-error"></small>
+                    </div>
+                    <div class="text-center">
+                      <button onclick="submitLogin(this)" type="button" class="btn btn-lg btn-primary btn-lg w-100 mt-4 mb-0">Sign in</button>
+                    </div>
+                  </form>
+                </div>
+                <div class="card-footer text-center pt-0 px-lg-2 px-1">
+                  <p class="mb-4 text-sm mx-auto">
+                    Don't have an account?
+                    <a href="/sign-up" class="text-primary text-gradient font-weight-bold">Sign up | </a>
+                    <a href="/forgot-password" class="text-danger text-gradient font-weight-bold">Forgot Password?</a>
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="col-6 d-lg-flex d-none h-100 my-auto pe-0 position-absolute top-0 end-0 text-center justify-content-center flex-column">
+              <div class="position-relative bg-gradient-primary h-100 m-3 px-7 border-radius-lg d-flex flex-column justify-content-center overflow-hidden" style="background-image: url('https://raw.githubusercontent.com/creativetimofficial/public-assets/master/argon-dashboard-pro/assets/img/signin-ill.jpg');
+          background-size: cover;">
+                <span class="mask bg-gradient-primary opacity-6"></span>
+                <h4 class="mt-5 text-white font-weight-bolder position-relative">"Attention is the new currency"</h4>
+                <p class="text-white position-relative">The more effortless the writing looks, the more effort the writer actually put into the process.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal fade" id="modalMFA" tabindex="-1" aria-labelledby="mfa-label" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <i class="fa fa-user-lock me-2"></i><h5 class="modal-title" id="mfa-label">Multi Factor Authentication</h5>
+          <button type="button" class="btn-close bg-secondary" style="margin:-0.5rem -0.5rem 0.5rem auto;" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div id="mfa-message"></div>
+          <div id="x-email-otp" class="form-group" style="display: none;">
+            <div class="row">
+              <div class="col-lg-12">
+                <div class="float-start">
+                  <label for="email-otp">Email OTP Code</label>
+                </div>
+                <div class="float-end">
+                  <label for="resend-otp"><a id="resend-otp" href="javascript:void(0)" onclick="reSendEmail(this)"><span class="badge bg-gradient-secondary">Resend OTP<i class="fa fa-sync-alt ms-2"></i></span></a></label>
+                </div>
+              </div>
+            </div>
+            <div id="email-otp" class="d-flex" style="justify-content: space-between;">
+              <input type="tel" maxlength="1" class="form-control" autocomplete="off" style="text-align: center;font-size: 1.5rem;width: 3rem;margin: 0 0.2rem;" />
+              <input type="tel" maxlength="1" class="form-control" autocomplete="off" style="text-align: center;font-size: 1.5rem;width: 3rem;margin: 0 0.2rem;" />
+              <input type="tel" maxlength="1" class="form-control" autocomplete="off" style="text-align: center;font-size: 1.5rem;width: 3rem;margin: 0 0.2rem;" />
+              <input type="tel" maxlength="1" class="form-control" autocomplete="off" style="text-align: center;font-size: 1.5rem;width: 3rem;margin: 0 0.2rem;" />
+              <input type="tel" maxlength="1" class="form-control" autocomplete="off" style="text-align: center;font-size: 1.5rem;width: 3rem;margin: 0 0.2rem;" />
+              <input type="tel" maxlength="1" class="form-control" autocomplete="off" style="text-align: center;font-size: 1.5rem;width: 3rem;margin: 0 0.2rem;" />
+            </div>
+            <hr />
+          </div>
+          <div id="x-ga-otp" class="form-group" style="display: none;">
+            <label for="ga-otp">Authenticator OTP Code</label>
+            <div id="ga-otp" class="d-flex" style="justify-content: space-between;">
+              <input type="tel" maxlength="1" class="form-control" autocomplete="off" style="text-align: center;font-size: 1.5rem;width: 3rem;margin: 0 0.2rem;" />
+              <input type="tel" maxlength="1" class="form-control" autocomplete="off" style="text-align: center;font-size: 1.5rem;width: 3rem;margin: 0 0.2rem;" />
+              <input type="tel" maxlength="1" class="form-control" autocomplete="off" style="text-align: center;font-size: 1.5rem;width: 3rem;margin: 0 0.2rem;" />
+              <input type="tel" maxlength="1" class="form-control" autocomplete="off" style="text-align: center;font-size: 1.5rem;width: 3rem;margin: 0 0.2rem;" />
+              <input type="tel" maxlength="1" class="form-control" autocomplete="off" style="text-align: center;font-size: 1.5rem;width: 3rem;margin: 0 0.2rem;" />
+              <input type="tel" maxlength="1" class="form-control" autocomplete="off" style="text-align: center;font-size: 1.5rem;width: 3rem;margin: 0 0.2rem;" />
+            </div>
+            <hr />
+          </div>
+          <div class="d-grid gap-2">
+            <button onclick="submitMFA(this)" type="button" class="btn btn-fill btn-primary">Submit</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="modalMFAOauth" tabindex="-1" aria-labelledby="mfa-oauth-label" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <i class="fa fa-user-lock me-2"></i><h5 class="modal-title" id="mfa-oauth-label">Multi Factor Authentication</h5>
+          <button type="button" class="btn-close bg-secondary" style="margin:-0.5rem -0.5rem 0.5rem auto;" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div id="mfa-oauth-message"></div>
+          <input id="oauth-access-token" hidden>
+          <input id="oauth-access-type" hidden>
+          <input id="oauth-access-username" hidden>
+          <input id="oauth-access-email" hidden>
+          <input id="oauth-access-fullname" hidden>
+          <input id="oauth-access-gravatar" hidden>
+          <div id="x-email-otp-oauth" class="form-group" style="display: none;">
+            <label for="email-otp-oauth">Email OTP Code</label>
+            <div id="email-otp-oauth" class="d-flex" style="justify-content: space-between;">
+              <input type="tel" maxlength="1" class="form-control" autocomplete="off" style="text-align: center;font-size: 1.5rem;width: 3rem;margin: 0 0.2rem;" />
+              <input type="tel" maxlength="1" class="form-control" autocomplete="off" style="text-align: center;font-size: 1.5rem;width: 3rem;margin: 0 0.2rem;" />
+              <input type="tel" maxlength="1" class="form-control" autocomplete="off" style="text-align: center;font-size: 1.5rem;width: 3rem;margin: 0 0.2rem;" />
+              <input type="tel" maxlength="1" class="form-control" autocomplete="off" style="text-align: center;font-size: 1.5rem;width: 3rem;margin: 0 0.2rem;" />
+              <input type="tel" maxlength="1" class="form-control" autocomplete="off" style="text-align: center;font-size: 1.5rem;width: 3rem;margin: 0 0.2rem;" />
+              <input type="tel" maxlength="1" class="form-control" autocomplete="off" style="text-align: center;font-size: 1.5rem;width: 3rem;margin: 0 0.2rem;" />
+            </div>
+            <hr />
+          </div>
+          <div id="x-ga-otp-oauth" class="form-group" style="display: none;">
+            <label for="ga-otp-oauth">Authenticator OTP Code</label>
+            <div id="ga-otp-oauth" class="d-flex" style="justify-content: space-between;">
+              <input type="tel" maxlength="1" class="form-control" autocomplete="off" style="text-align: center;font-size: 1.5rem;width: 3rem;margin: 0 0.2rem;" />
+              <input type="tel" maxlength="1" class="form-control" autocomplete="off" style="text-align: center;font-size: 1.5rem;width: 3rem;margin: 0 0.2rem;" />
+              <input type="tel" maxlength="1" class="form-control" autocomplete="off" style="text-align: center;font-size: 1.5rem;width: 3rem;margin: 0 0.2rem;" />
+              <input type="tel" maxlength="1" class="form-control" autocomplete="off" style="text-align: center;font-size: 1.5rem;width: 3rem;margin: 0 0.2rem;" />
+              <input type="tel" maxlength="1" class="form-control" autocomplete="off" style="text-align: center;font-size: 1.5rem;width: 3rem;margin: 0 0.2rem;" />
+              <input type="tel" maxlength="1" class="form-control" autocomplete="off" style="text-align: center;font-size: 1.5rem;width: 3rem;margin: 0 0.2rem;" />
+            </div>
+            <hr />
+          </div>
+          <div class="d-grid gap-2">
+            <button onclick="submitMFAOauth(this)" type="button" class="btn btn-fill btn-primary">Submit</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <%~ include('_global_js.html', it) %>
+  <script>
+    var form = new FormValidation();
+    form.rules({
+      username: {
+        required:true,
+        message: 'Username can be use with alphanumeric, underscore, dot, plus, lowercase and min 3 chars!',
+        minLength: 3,
+        maxLength: 64,
+        regex: /^[a-z0-9_.+]{3,64}$/,
+        errorPlace:'username-error',
+        errorAddClass: {
+          username:'is-invalid'
+        }
+      },
+      password: {
+        required: true,
+        message: 'Password must be min 6-20 chars!',
+        minLength:6,
+        maxLength:20,
+        errorPlace:'password-error',
+        errorAddClass: {
+          password:'is-invalid'
+        }
+      }
+    });
+
+    var modalMFA = new bootstrap.Modal(Dom.id('modalMFA'), {
+      keyboard: false
+    });
+
+    var modalMFAOauth = new bootstrap.Modal(Dom.id('modalMFAOauth'), {
+      keyboard: false
+    });
+
+    function submitLogin(btn) {
+      if(form.validate().isValid()) {
+        btn.disabled = true;
+        _requestToken(function(err, res) {
+          if (err) {
+            btn.disabled = false;
+            return sendAlert('message', 'danger', err);
+          }
+          if (res && res.success) {
+            axios({
+              method: 'post',
+              url: '<% it.baseUrl %>/api/user/login',
+              headers: {
+                'content-type': 'application/json',
+                'access-token': res.access_token
+              },
+              data: {
+                username: Dom.id('username').value,
+                password: Dom.id('password').value
+              }
+            }).then(function(response) {
+              if(response.data && response.data.success) {
+                sendAlert('message', 'success', response.data.message);
+                cleanup();
+                var dt = new Date();
+                var genTime = dt.getTime();
+                var result = {
+                  token: response.data.token,
+                  generate: genTime,
+                  expire: response.data.expire
+                };
+                storage.set(fastify_prefix+'data', result);
+                location.href = '/my-profile';
+              } else {
+                sendAlert('message', 'danger', response.data.message);
+              }
+            }).catch(function(error) {
+              if(error.response.status === 400) {
+                if(error.response.data.required) {
+                  modalMFA.show();
+                  refreshOTP();
+                  var reqheader = error.response.data.required;
+                  var is2FAEmail = false;
+                  for(var i=0;i<reqheader.length;i++) {
+                    Dom.id(reqheader[i]).style.display = 'block';
+                    if(reqheader[i] === 'x-email-otp') {
+                      is2FAEmail = true;
+                    }
+                  }
+                  if(reqheader.length > 1) {
+                    Dom.id('mfa-label').innerHTML = 'Multi Factor Authentication';
+                  } else {
+                    Dom.id('mfa-label').innerHTML = 'Two Factor Authentication';
+                  }
+                  if(is2FAEmail) {
+                    sendAlert('mfa-message', 'success', 'We\'ve sent you an email with OTP code.');
+                  }
+                } else {
+                  sendAlert('message', 'danger', error.response.data.message);
+                }
+              } else {
+                sendAlert('message', 'danger', error.message);
+              }
+            }).finally(function() {
+              btn.disabled = false;
+            });
+          } else {
+            btn.disabled = false;
+            sendAlert('message', 'danger', res.message);
+          }
+        });
+      }
+    }
+
+    function submitMFA(btn) {
+      btn.disabled = true;
+      _requestToken(function(err, res) {
+        if (err) {
+          btn.disabled = false;
+          return sendAlert('mfa-message', 'danger', err);
+        }
+        if (res && res.success) {
+          var objPost = {
+            method: 'post',
+            url: '<% it.baseUrl %>/api/user/login',
+            headers: {
+              'content-type': 'application/json',
+              'access-token': res.access_token
+            },
+            data: {
+              username: Dom.id('username').value,
+              password: Dom.id('password').value
+            }
+          };
+          var otpemail = Dom.id('x-email-otp');
+          if (otpemail && window.getComputedStyle(otpemail).display === 'block') {
+            objPost.headers['x-email-otp'] = getOtpValues('email-otp');
+          }
+          var otpga = Dom.id('x-ga-otp');
+          if (otpga && window.getComputedStyle(otpga).display === 'block') {
+            objPost.headers['x-ga-otp'] = getOtpValues('ga-otp');
+          }
+          axios(objPost).then(function(response) {
+            if(response.data && response.data.success) {
+              sendAlert('mfa-message', 'success', response.data.message);
+              cleanup();
+              var dt = new Date();
+              var genTime = dt.getTime();
+              var result = {
+                token: response.data.token,
+                generate: genTime,
+                expire: response.data.expire
+              };
+              storage.set(fastify_prefix+'data', result);
+              location.href = '/my-profile';
+            } else {
+              sendAlert('mfa-message', 'danger', response.data.message);
+            }
+          }).catch(function(error) {
+            if(error.response.status === 401) {
+              sendAlert('mfa-message', 'danger', error.response.data.message);
+            } else {
+              sendAlert('mfa-message', 'danger', error.message);
+            }
+          }).finally(function() {
+            btn.disabled = false;
+          });
+        } else {
+          btn.disabled = false;
+          sendAlert('mfa-message', 'danger', res.message);
+        }
+      });
+    }
+
+    function _requestToken(_cb) {
+      _ajax({
+        method: 'get',
+        url: '<% it.baseUrl %>/api/oauth/request_token',
+        headers: {
+          'content-type': 'application/json',
+          'access-key': '<%=it.oauth.access_key%>'
+        }
+      }, function(err, res) {
+        if (err) {
+          if(_cb && typeof _cb === 'function') {
+            _cb(err, null);
+          }
+          return;
+        }
+        if (res && res.success) {
+          if(_cb && typeof _cb === 'function') {
+            _cb(null, res);
+          }
+        }
+      });
+    }
+
+    function sendOauth(oauthName, username, email, fullname, gravatar) {
+      fullname = (fullname === undefined ? username : fullname);
+      gravatar = (gravatar === undefined ? null : gravatar);
+      _requestToken(function(err, res) {
+        if (err) return sendAlert('message', 'danger', err);;
+        if (res && res.success) {
+          axios({
+            method: 'post',
+            url: '<% it.baseUrl %>/api/oauth/'+oauthName,
+            headers: {
+              'content-type': 'application/json',
+              'access-token': res.access_token
+            },
+            data: {
+              username: username,
+              email: email,
+              fullname: fullname,
+              gravatar: gravatar
+            }
+          }).then(function(response) {
+            if(response.data && response.data.success) {
+              sendAlert('message', 'success', response.data.message);
+              var dt = new Date();
+              var genTime = dt.getTime();
+              var result = {
+                token: response.data.token,
+                generate: genTime,
+                expire: response.data.expire
+              };
+              storage.set(fastify_prefix+'data', result);
+              location.href = '/my-profile';
+            } else {
+              sendAlert('message', 'danger', response.data.message);
+            }
+          }).catch(function(error) {
+            if(error.response.status === 400) {
+              modalMFAOauth.show();
+              refreshOTP();
+              Dom.id('oauth-access-token').value = res.access_token;
+              Dom.id('oauth-access-type').value = oauthName;
+              Dom.id('oauth-access-username').value = username;
+              Dom.id('oauth-access-email').value = email;
+              Dom.id('oauth-access-fullname').value = fullname;
+              Dom.id('oauth-access-gravatar').value = gravatar;
+              if(error.response.data.required) {
+                var reqheader = error.response.data.required;
+                var is2FAEmail = false;
+                for(var i=0;i<reqheader.length;i++) {
+                  Dom.id(reqheader[i]+'-oauth').style.display = 'block';
+                  if(reqheader[i] === 'x-email-otp') {
+                    is2FAEmail = true;
+                  }
+                }
+                if(reqheader.length > 1) {
+                  Dom.id('mfa-oauth-label').innerHTML = 'Multi Factor Authentication';
+                } else {
+                  Dom.id('mfa-oauth-label').innerHTML = 'Two Factor Authentication';
+                }
+                if(is2FAEmail) {
+                  sendAlert('mfa-oauth-message', 'success', 'We\'ve sent you an email with OTP code.');
+                }
+              } else {
+                sendAlert('mfa-oauth-message', 'danger', error.response.data.message);
+              }
+            } else {
+              sendAlert('mfa-oauth-message', 'danger', error.message);
+            }
+          });
+        }
+      });
+    }
+
+    function submitMFAOauth(btn) {
+      btn.disabled = true;
+
+      var objPost = {
+        method: 'post',
+        url: '<% it.baseUrl %>/api/oauth/'+Dom.id('oauth-access-type').value,
+        headers: {
+          'content-type': 'application/json',
+          'access-token': Dom.id('oauth-access-token').value
+        },
+        data: {
+          username: Dom.id('oauth-access-username').value,
+          email: Dom.id('oauth-access-email').value,
+          fullname: Dom.id('oauth-access-fullname').value,
+          gravatar: null
+        }
+      };
+
+      if(Dom.id('oauth-access-gravatar').value !== '') {
+        objPost.data.gravatar = Dom.id('oauth-access-gravatar').value;
+      }
+
+      var otpemail = Dom.id('x-email-otp-oauth');
+      if (otpemail && window.getComputedStyle(otpemail).display === 'block') {
+        objPost.headers['x-email-otp'] = getOtpValues('email-otp-oauth');
+      }
+      var otpga = Dom.id('x-ga-otp-oauth');
+      if (otpga && window.getComputedStyle(otpga).display === 'block') {
+        objPost.headers['x-ga-otp'] = getOtpValues('ga-otp-oauth');
+      }
+
+      _ajax(objPost, function(err, data) {
+        btn.disabled = false;
+        if(err) return sendAlert('mfa-oauth-message', 'danger', err);
+        if(data && data.success) {
+          sendAlert('mfa-oauth-message', 'success', data.message);
+          var dt = new Date();
+          var genTime = dt.getTime();
+          var result = {
+            token: data.token,
+            generate: genTime,
+            expire: data.expire
+          };
+          storage.set(fastify_prefix+'data', result);
+          location.href = '/my-profile';
+        } else {
+          sendAlert('mfa-oauth-message', 'danger', data.message);
+        }
+      });
+    }
+
+    function cleanup() {
+      Dom.id('username').value = '';
+      Dom.id('password').value = '';
+      cleanOtpValues('email-otp');
+      cleanOtpValues('ga-otp');
+    }
+
+    function refreshOTP() {
+      Dom.id('x-email-otp').style.display = 'none';
+      Dom.id('x-ga-otp').style.display = 'none';
+      Dom.id('x-email-otp-oauth').style.display = 'none';
+      Dom.id('x-ga-otp-oauth').style.display = 'none';
+      Dom.id('oauth-access-token').value = '';
+      Dom.id('oauth-access-type').value = '';
+      Dom.id('oauth-access-username').value = '';
+      Dom.id('oauth-access-email').value = '';
+      Dom.id('oauth-access-fullname').value = '';
+      Dom.id('oauth-access-gravatar').value = '';
+      cleanOtpValues('email-otp');
+      cleanOtpValues('ga-otp');
+      cleanOtpValues('email-otp-oauth');
+      cleanOtpValues('ga-otp-oauth');
+    }
+
+    function reSendEmail(btn) {
+      toggleAnchor(btn.id, false);
+      axios({
+        method: 'post',
+        url: '<% it.baseUrl %>/api/user/2fa/email/resend/public',
+        headers: {
+          'content-type': 'application/json',
+          'x-token': getToken()
+        },
+        data: {
+          username: Dom.id('username').value
+        }
+      }).then(function(response) {
+        sendAlert('mfa-message', 'success', response.data.message);
+        setTimeout(function() {
+          toggleAnchor(btn.id, true);
+        }, (response.data.cooldown * 1000));
+      }).catch(function(error) {
+        sendAlert('mfa-message', 'danger', error.message);
+        toggleAnchor(btn.id, true);
+      });
+    }
+
+    function toggleAnchor(anchorId, isEnabled) {
+      var anchor = document.getElementById(anchorId);
+      if (anchor) {
+        if (isEnabled) {
+          anchor.style.pointerEvents = "auto";
+          anchor.style.color = "";  // Reset color to default
+          anchor.style.textDecoration = "";  // Reset text decoration
+          anchor.removeEventListener("click", preventDefault);
+        } else {
+          anchor.style.pointerEvents = "none";
+          anchor.style.color = "gray";
+          anchor.style.textDecoration = "none";
+          anchor.addEventListener("click", preventDefault);
+        }
+      }
+    }
+
+    function preventDefault(event) {
+      event.preventDefault();
+    }
+
+    function getOtpValues(el) {
+			const inputs = document.querySelectorAll('#'+el+' input[type="tel"]');
+      let otpValue = '';
+      inputs.forEach(input => {
+			  otpValue += input.value;
+			});
+			return otpValue;
+		}
+
+    function cleanOtpValues(el) {
+			const inputs = document.querySelectorAll('#'+el+' input[type="tel"]');
+			inputs.forEach(input => {
+			  input.value = '';
+			});
+		}
+
+    function addInputFocusListeners(el) {
+      const inputs = document.querySelectorAll('#'+el+' input[type="tel"]');
+
+      inputs.forEach((input, index) => {
+        input.addEventListener('input', () => {
+          if (input.value.length === 1) {
+            if (index < inputs.length - 1) {
+              inputs[index + 1].focus();
+              inputs[index + 1].select();
+            }
+          }
+        });
+
+        input.addEventListener('keydown', (e) => {
+          if (e.key === 'Backspace' && input.value.length === 0) {
+            if (index > 0) {
+              inputs[index - 1].focus();
+            }
+          }
+        });
+
+        inputs[0].addEventListener('paste', (e) => {
+          const pasteData = (e.clipboardData || window.clipboardData).getData('text');
+          if (pasteData.length === inputs.length) {
+            inputs.forEach((input, index) => {
+              input.value = pasteData[index];
+            });
+            inputs[inputs.length - 1].focus();
+          }
+          e.preventDefault();
+        });
+      });
+    }
+
+    // on load
+    document.addEventListener('DOMContentLoaded', function () {
+      handleUniversalOauth();
+      loadListener();
+    }, false);
+
+    function handleUniversalOauth() {
+      var code = urlQuery['code'];
+      var source = urlQuery['source'];
+      var state = urlQuery['state'];
+      if(code && source) { // handle source
+        sendExchangeCode(source, code, function(err, res) {
+          if(err) return console.log(err);
+          if(res && res.statusCode === 200) {
+            sendOauth(source, res.data.email.split('@')[0], res.data.email, res.data.name, res.data.avatar_url);
+          }
+        });
+      } else if(code && state) { // handle state
+        sendExchangeCode(state.split('-')[0], code, function(err, res) {
+          if(err) return console.log(err);
+          if(res && res.statusCode === 200) {
+            console.log(res);
+            // sendOauth(source, res.data.email.split('@')[0], res.data.email, res.data.name, res.data.avatar_url);
+          }
+        });
+      }
+    }
+
+    function sendExchangeCode(name, code, _cb) {
+      var bodyjson = {
+        method: 'post',
+        url: '<% it.baseUrl %>/api/'+name+'/oauth/access_token?code='+code,
+        headers: {
+          'content-type': 'application/json'
+        }
+      };
+      if(urlQuery['source'] === 'gitlab') { // handle source
+        bodyjson.url = bodyjson.url + '&key=none&url='+window.location.href.split('?')[0];
+      } else if(urlQuery['state'] && urlQuery['state'].split('-')[0] === 'x') { // handle state twitter x
+        bodyjson.url = bodyjson.url + '&key=' + urlQuery['state'].split('-')[1] + '&url='+window.location.href.split('?')[0];
+      } else if(urlQuery['state'] && urlQuery['state'].split('-')[0] === 'entra') { // handle state entra
+        bodyjson.url = bodyjson.url + '&key=' + urlQuery['state'].split('-')[1] + '&url='+window.location.href.split('?')[0];
+      }
+      _ajax(bodyjson, function(err, res) {
+        if (err) {
+          if(_cb && typeof _cb === 'function') {
+            _cb(err, null);
+          }
+          return;
+        }
+        if (res && res.success) {
+          if(_cb && typeof _cb === 'function') {
+            _cb(null, res);
+          }
+        }
+      });
+    }
+
+    function loadListener() {
+      Dom.addListener(Dom.id('username'), Dom.Event.ON_BLUR, function(e) {
+        form.element(this.id).validate();
+      });
+      Dom.addListener(Dom.id('password'), Dom.Event.ON_BLUR, function(e) {
+          form.element(this.id).validate();
+      });
+
+      if(getToken()) {
+        location.href='/my-profile';
+      }
+
+      addInputFocusListeners('email-otp');
+      addInputFocusListeners('ga-otp');
+      addInputFocusListeners('email-otp-oauth');
+      addInputFocusListeners('ga-otp-oauth');
+    }
+  </script>
+  <% if(it.oauth.google.enable) { %>
+  <script>
+    // oAuth Google
+    getScript('https://accounts.google.com/gsi/client', function() {
+      google.accounts.id.initialize({
+        client_id: "<%=it.oauth.google.client_id%>",
+        callback: googleCredentialResponse
+      });
+      const btnGContainer = document.getElementById("buttonGoogleContainer");
+      const buttonGWidth = Math.min(btnGContainer.offsetWidth, 375);
+      google.accounts.id.renderButton(
+        document.getElementById("buttonGoogle"),
+        { theme: "outline", size: "large", width: buttonGWidth }  // customization attributes
+      );
+    });
+    function googleCredentialResponse(response) {
+      var jwt = parseJWT(response.credential);
+      sendOauth('google', jwt.email.split('@')[0], jwt.email, jwt.name, jwt.picture);
+    }
+  </script>
+  <% } %>
+  <% if(it.oauth.apple.enable) { %>
+  <script>
+    // oAuth Apple
+    getScript('https://appleid.cdn-apple.com/appleauth/static/jsapi/appleid/1/en_US/appleid.auth.js', function() {
+      const btnAContainer = document.getElementById("buttonAppleContainer");
+      const buttonAWidth = Math.min(btnAContainer.offsetWidth, 375);
+
+      AppleID.auth.init({
+        clientId : '<%=it.oauth.apple.clientId%>',
+        scope : 'name email',
+        redirectURI: '<%=it.oauth.apple.redirectURI%>',
+        state: 'origin:web',
+        usePopup: true,
+        buttonType: 'sign in',
+        buttonStyle: {
+          height: '40px',
+          width: `${buttonAWidth}px`, // Dynamically set width based on container
+          borderRadius: '10px', // Optional styling
+          // color: 'black', // Optional styling
+        }
+      });
+    });
+
+    function singInApple () {
+      const testPopup = window.open('', '', 'width=1,height=1,left=0,top=0');
+      if (!testPopup || testPopup.closed || typeof testPopup.closed === 'undefined') {
+          sendAlert('message','danger', 'Popup blocked. Please allow popups for this site.');
+          console.error('Popup blocked. Please allow popups for this site.');
+          return;
+      }
+      testPopup.close();
+
+      AppleID.auth.signIn()
+        .then(response => {
+          console.log('Apple Sign-In Response:', response);
+        })
+        .catch(error => {
+          console.error('Apple Sign-In Error:', error);
+          if(error.error === 'popup_blocked_by_browser') {
+            sendAlert('message','danger', 'Popup blocked. Please allow popups for this site.');
+          }
+        });
+    };
+
+    document.addEventListener('AppleIDSignInOnSuccess', (data) => {
+      var jwt = parseJWT(data.detail.authorization.id_token);
+      var username = jwt.email.split('@')[0];
+      sendOauth('apple', username, jwt.email, username);
+    });
+  </script>
+  <% } %>
+  <% if(it.oauth.github.enable) { %>
+    <script>
+      function signInGithub() {
+        var currentUrl = window.location.href.split('?')[0];
+        var url = 'https://github.com/login/oauth/authorize?client_id=<%=it.oauth.github.client_id%>&redirect_uri='+currentUrl+'?source=github&scope=user:email';
+        location.href = url;
+      }
+    </script>
+  <% } %>
+  <% if(it.oauth.gitlab.enable) { %>
+    <script>
+      function signInGitlab() {
+        var currentUrl = encodeURIComponent(window.location.href.split('?')[0]+'?key=none&source=gitlab');
+        var url = 'https://gitlab.com/oauth/authorize?client_id=<%=it.oauth.gitlab.client_id%>&redirect_uri='+currentUrl+'&response_type=code&scope=read_user';
+        location.href = url;
+      }
+    </script>
+  <% } %>
+  <% if(it.oauth.facebook.enable) { %>
+    <script>
+      function signInFacebook() {
+        FB.login(function(response) {
+          if (response.authResponse) {
+            FB.api('/me', { fields: 'id,name,email,picture' }, function(response) {
+              sendOauth('facebook', response.email.split('@')[0], response.email, response.name, response.picture.data.url);
+            });
+          } else {
+            sendAlert('message','danger', 'User cancelled login or failed.');
+          }
+        }, {scope: 'public_profile,email'}); // Request additional permissions if needed
+      }
+    </script>
+  <% } %>
+  <% if(it.oauth.x.enable) { %>
+    <script>
+      let callbackWindow;
+      let oauth_token = '';
+      let oauth_secret = '';
+      let oauth_verifier = '';
+
+      function signInXV2() {
+        var currentUrl = window.location.href.split('?')[0];
+        var url = 'https://twitter.com/i/oauth2/authorize?client_id=<%=it.oauth.x.client_id%>&redirect_uri='+currentUrl+'&response_type=code&scope=tweet.read%20users.read%20offline.access&state=x-none&code_challenge=challenge&code_challenge_method=plain';
+        location.href = url;
+      }
+
+      function signInX() {
+        oauth_token = '';
+        oauth_secret = '';
+        oauth_verifier = '';
+        _ajax({
+          method: 'post',
+          url: '<% it.baseUrl %>/api/x/oauth/request_token',
+          headers: {
+            'content-type': 'application/json'
+          }
+        }, function(err, res) {
+          if(err) return console.log(err);
+          if(res && res.success) {
+            oauth_token = res.data.oauth_token;
+            oauth_secret = res.data.oauth_secret;
+            var authorizationUrl = 'https://api.twitter.com/oauth/authorize?oauth_token='+res.data.oauth_token;
+            callbackWindow = window.open(authorizationUrl, '_blank', 'width=600,height=600');
+
+            const pollInterval = setInterval(() => {
+              if (callbackWindow.closed) {
+                clearInterval(pollInterval);
+                return;
+              }
+
+              try {
+                const url = callbackWindow.location.href;
+                if (url.includes('sign-in')) {
+                  // close window popup
+                  callbackWindow.close();
+                  clearInterval(pollInterval);
+                  // Extract OAuth verifier from URL
+                  const params = new URLSearchParams(new URL(url).search);
+                  const oauthVerifier = params.get('oauth_verifier');
+
+                  if (oauthVerifier) {
+                    oauth_verifier = oauthVerifier;
+
+                    // handle exchange token
+                    _ajax({
+                      method: 'post',
+                      url: '<% it.baseUrl %>/api/x/oauth/exchange_token',
+                      headers: {
+                        'content-type': 'application/json'
+                      },
+                      data: {
+                        oauth_token: oauth_token,
+                        oauth_secret: oauth_secret,
+                        oauth_verifier: oauth_verifier
+                      }
+                    }, function (err, res) {
+                      if(err) return console.log(err);
+                      if(res && res.success) {
+                        sendOauth('x', res.data.screen_name, res.data.email, res.data.name, res.data.profile_image_url_https);
+                      }
+                    });
+                  }
+                }
+              } catch (e) {
+                // Handle cross-origin errors
+              }
+            }, 1000); // Check every second
+          }
+        });
+      }
+    </script>
+  <% } %>
+  <% if(it.oauth.entra.enable) { %>
+    <script>
+      let callbackWindowEntra;
+
+      function signInEntra() {
+        var authorizationUrl = `https://login.microsoftonline.com/<%=it.oauth.entra.tenantId%>/oauth2/v2.0/authorize?client_id=<%=it.oauth.entra.clientId%>&response_type=code&redirect_uri=<%=it.oauth.entra.redirectUri%>&response_mode=query&scope=openid%20profile%20email&state=entra-<%=it.login_key%>`;
+        callbackWindowEntra = window.open(authorizationUrl, '_blank', 'width=600,height=600');
+
+        const pollIntervalEntra = setInterval(() => {
+          if (callbackWindowEntra.closed) {
+            clearInterval(pollIntervalEntra);
+            return;
+          }
+
+          try {
+            const url = callbackWindowEntra.location.href;
+            if (url.includes('sign-in')) {
+              // close window popup
+              callbackWindowEntra.close();
+              clearInterval(pollIntervalEntra);
+
+              // Extract OAuth verifier from URL
+              const params = new URLSearchParams(new URL(url).search);
+              const code = params.get('code');
+              const state = params.get('state');
+
+              if(code) {
+                sendExchangeCode(state.split('-')[0], code, function(err, res) {
+                  if(err) return console.log(err);
+                  if(res && res.success) {
+                    var useremail = res.data.mail || res.data.userPrincipalNameParsed;
+                    sendOauth('entra', useremail.split('@')[0], useremail, res.data.displayName);
+                  } else {
+                    sendAlert('message','danger', res.message);
+                  }
+                });
+              }
+            }
+          } catch (e) {
+            // Handle cross-origin errors
+          }
+        }, 1000); // Check every second
+      }
+    </script>
+  <% } %>

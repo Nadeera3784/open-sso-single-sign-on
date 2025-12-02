@@ -1,0 +1,426 @@
+<% layout('_layout.html') %>
+<main class="main-content position-relative border-radius-lg ">
+    <%~ include('_navbar.html', it) %>
+
+    <div class="container-fluid py-4">
+      <div class="row">
+        <div class="col-12">
+          <div class="card mb-4">
+            <div class="card-header pb-0">
+              <h6>
+                <a href="/data-sso">
+                  <i class="fa fa-chevron-left me-2"></i>Data SSO
+                </a> / Log Webhook
+              </h6>
+              <div id="message"></div>
+              <div class="row justify-content-between">
+                <div class="col-md-6">
+                  <button onclick="submitDeleteAll()" class="btn btn-icon btn-3 btn-primary" type="button">
+                    <span class="btn-inner--icon"><i class="fa fa-trash-alt"></i></span>
+                    <span class="btn-inner--text">Empty Log</span>
+                  </button>
+                  <button onclick="exportData()" class="btn btn-icon btn-3 btn-primary" type="button">
+                    <span class="btn-inner--text">Export</span>
+                    <span class="btn-inner--icon ms-1"><i class="ni ni-cloud-download-95"></i></span>
+                  </button>
+                </div>
+                <div class="col-md-6">
+                  <div class="row justify-content-end">
+                    <div class="col-md-5">
+                      <div class="form-group">
+                        <div class="input-group mb-4">
+                          <span class="input-group-text"><i class="ni ni-zoom-split-in"></i></span>
+                          <input id="search" class="form-control" placeholder="Search" type="text">
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="card-body px-0 pt-0 pb-2">
+              <div id="datatable"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <%~ include('_footer.html', it) %>
+    </div>
+  </main>
+
+  <!-- Modal Detail Start -->
+  <div class="modal fade" id="modalDetail" tabindex="-1" aria-labelledby="modalDetailLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" style="max-width: 700px;">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="modalDetailLabel">Detail Payload & Response</h5>
+          <button type="button" class="btn-close bg-secondary" style="margin:-0.5rem -0.5rem 0.5rem auto;" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div id="detail-message"></div>
+          <div class="col-lg-12 text-center">
+            <h1 id="dt-http-status"></h1>
+          </div>
+          <div class="row">
+            <div class="col-lg-6">
+              <div class="form-group">
+                <label for="dt-time">Time</label>
+                <input type="text" class="form-control" id="dt-time" placeholder="" readonly>
+                <small class="invalid-feedback" id="dt-time-error"></small>
+              </div>
+            </div>
+            <div class="col-lg-6">
+              <div class="form-group">
+                <label for="dt-event-id">Event ID</label>
+                <input type="text" class="form-control" id="dt-event-id" placeholder="" readonly>
+                <small class="invalid-feedback" id="dt-event-id-error"></small>
+              </div>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="dt-endpoint">Endpoint</label>
+            <input type="text" class="form-control" id="dt-endpoint" placeholder="" readonly>
+            <small class="invalid-feedback" id="dt-endpoint-error"></small>
+          </div>
+          <div class="form-group">
+            <label for="dt-payload">Payload</label>
+            <textarea type="text" rows="5" class="form-control" id="dt-payload" placeholder="" readonly></textarea>
+            <small class="invalid-feedback" id="dt-payload-error"></small>
+          </div>
+          <div class="form-group">
+            <label for="dt-response">Response</label>
+            <textarea type="text" rows="5" class="form-control" id="dt-response" placeholder="" readonly></textarea>
+            <small class="invalid-feedback" id="dt-response-error"></small>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Modal Detail End -->
+  <%~ include('_global_modal.html', it) %>
+  <%~ include('_global_js.html', it) %>
+  <script>
+
+    let datatable = store({
+      list: [],
+      message: 'No records found.',
+      loadmore: 0,
+      limit: 10,
+      last_created_at: 0,
+      totalRecord: 0
+    });
+
+    function datatableTemplate() {
+      var dom = `<div class="table-responsive p-0">
+        <table class="table align-items-center mb-0">
+          <thead>
+            <tr>
+              <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7 ps-2">Time</th>
+              <th class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">Status</th>
+              <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7 ps-2">Endpoint</th>
+              <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7 ps-2">Event ID</th>
+              <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7 ps-2">Event Type</th>
+              <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7 ps-2">Event Name</th>
+              <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7 ps-2">Owner</th>
+              <th class="text-secondary opacity-7"></th>
+            </tr>
+          </thead>
+          <tbody>`;
+      if (datatable.list.length > 0) {
+        dom += `${datatable.list.map(function(item, index) {
+          var bg_color = 'secondary';
+          if (item.http_status >= 200 && item.http_status <= 299) {
+            bg_color = 'success';
+          } else if (item.http_status >= 400 && item.http_status <= 599) {
+            bg_color = 'danger';
+          }
+          return `<tr>
+            <td class="align-middle">
+              <span class="text-secondary text-xs font-weight-bold">${moment(item.created_at).format('YYYY-MM-DD HH:mm:ss')}</span>
+            </td>
+            <td class="align-middle text-center">
+              <span class="text-secondary text-xs font-weight-bold">
+                <span class="badge bg-gradient-${bg_color}">${item.http_status}</span>
+              </span>
+            </td>
+            <td class="align-middle">
+              <span class="text-secondary text-xs font-weight-bold">${item.endpoint}</span>
+            </td>
+            <td class="align-middle">
+              <span class="text-secondary text-xs font-weight-bold">${item.event_id}</span>
+            </td>
+            <td class="align-middle">
+              <span class="text-secondary text-xs font-weight-bold">${item.event_type}</span>
+            </td>
+            <td class="align-middle">
+              <span class="text-secondary text-xs font-weight-bold">${item.event_name}</span>
+            </td>
+            <td class="align-middle">
+              <span class="text-secondary text-xs font-weight-bold">${item.event_owner}</span>
+            </td>
+            <td class="align-middle">
+              <button type="button" style="margin-bottom: 0.3rem;" class="btn btn-sm btn-secondary me-2" onclick="openModal('modalDetail','${item.event_id}')">View Detail</button>
+              <a href="javascript:;" title="Delete" onclick="submitDelete('${item.event_id}')" class="text-secondary font-weight-bold text-xs" style="cursor:pointer;">
+                <i class="fa fa-trash-alt fa-2x text-danger"></i>
+              </a>
+            </td>
+          </tr>`;
+        }).join('')}`;
+      } else {
+        dom += `<tr>
+            <td colspan="100%">
+              <div class="text-center">
+                ${datatable.message}
+              </div>
+            </td>
+          </tr>`;
+      }
+      dom += `</tbody>
+          </table>
+          <hr>
+          <div class="col-md-12 text-center">
+            <p class="text-sm">Total records found: ${datatable.totalRecord}</p>
+          ${datatable.loadmore > 0 ? '<button onclick="loadmore()" class="btn btn-sm btn-outline-primary">Loadmore</button>' : ''}
+          </div>
+        </div>`;
+      return dom;
+    }
+
+    component('#datatable', datatableTemplate, {events: true});
+
+    // modal detail
+    const modalDetail = new bootstrap.Modal(Dom.id('modalDetail'), {
+      keyboard: false
+    });
+
+    function openModal(name, param) {
+      switch (name) {
+        case 'modalDetail':
+          modalDetail.show();
+          cleanup('detail');
+          var list = getList(param);
+          if(list.length > 0) {
+            var item = list[0];
+            Dom.id('dt-http-status').innerHTML = item.http_status;
+            if(item.http_status >= 200 && item.http_status <= 299) {
+              Dom.addClass(Dom.id('dt-http-status'), 'text-success');
+            } else if(item.http_status >= 400 && item.http_status <= 599) {
+              Dom.addClass(Dom.id('dt-http-status'), 'text-danger');
+            }
+            Dom.id('dt-time').value = moment(item.created_at).format('YYYY-MM-DD HH:mm:ss');
+            Dom.id('dt-event-id').value = item.event_id;
+            Dom.id('dt-endpoint').value = item.endpoint;
+            Dom.id('dt-payload').value = item.event_data;
+            Dom.id('dt-response').value = item.http_response;
+          }
+          break;
+      }
+    }
+
+    function getList(id) {
+      const nosql = new FlyJson();
+      return nosql.set(datatable.list).where('event_id', '==', id).exec();
+    }
+
+    function cleanup(section) {
+      switch (section) {
+        case 'detail':
+          Dom.id('dt-http-status').innerHTML = '';
+          Dom.removeClass(Dom.id('dt-http-status'), 'text-success');
+          Dom.removeClass(Dom.id('dt-http-status'), 'text-danger');
+          Dom.id('dt-time').value = '';
+          Dom.id('dt-event-id').value = '';
+          Dom.id('dt-endpoint').value = '';
+          Dom.id('dt-payload').value = '';
+          Dom.id('dt-response').value = '';
+          break;
+      }
+    }
+
+    function submitDelete(id) {
+      confirmation('Are you sure?', 'Once it deleted, you can\'t get it back!', function () {
+        _ajax({
+          method: 'post',
+          url: '<% it.baseUrl %>/api/master/log/webhook/delete',
+          headers: {
+            'content-type': 'application/json',
+            'x-token': getToken()
+          },
+          data: {
+            event_id: id
+          }
+        }, function(err, res) {
+          if(err) return sendAlert('message', 'danger', err);
+          if(res && res.success) {
+            sendAlert('message', 'success', res.message);
+            reload();
+          } else {
+            sendAlert('message', 'danger', res.message);
+          }
+        });
+      });
+    }
+
+    function submitDeleteAll() {
+      confirmation('Are you sure?', 'Once it deleted, you can\'t get it back!', function () {
+        _ajax({
+          method: 'post',
+          url: '<% it.baseUrl %>/api/master/log/webhook/delete/all',
+          headers: {
+            'content-type': 'application/json',
+            'x-token': getToken()
+          },
+          data: {
+            event_key: urlQuery['key']
+          }
+        }, function(err, res) {
+          if(err) return sendAlert('message', 'danger', err);
+          if(res && res.success) {
+            sendAlert('message', 'success', res.message);
+            reload();
+          } else {
+            sendAlert('message', 'danger', res.message);
+          }
+        });
+      });
+    }
+
+    function _getData(search, last_created_at, limit, _cb) {
+      last_created_at = (last_created_at === undefined ? 0 : last_created_at);
+      limit = (limit === undefined ? 10 : limit);
+      _ajax({
+        method: 'post',
+        url: '<% it.baseUrl %>/api/master/log/webhook/list',
+        headers: {
+          'content-type': 'application/json',
+          'x-token': getToken()
+        },
+        data: {
+          "key": urlQuery['key'],
+          "search": search,
+          "last_created_at": last_created_at,
+          "limit": limit
+        }
+      }, function(err, res) {
+        if(err) {
+          if (_cb && typeof _cb === 'function') {
+            return _cb(err, null);
+          }
+          console.log(err);
+          return false;
+        }
+        if (_cb && typeof _cb === 'function') {
+          return _cb(null, res);
+        }
+        return true;
+      });
+    }
+
+    function reload() {
+      datatable.list = [];
+      _getData(Dom.id('search').value.trim(), 0, datatable.limit, function(err, res) {
+        if(err) return console.log(err);
+        if(res && res.success) {
+          datatable.list = [...res.data];
+          datatable.loadmore = res.pagination.loadmore;
+          datatable.last_created_at = res.pagination.last_created_at;
+          datatable.limit = res.pagination.limit;
+          datatable.totalRecord = res.pagination.totalRecord;
+        }
+      });
+    }
+
+    function loadmore() {
+      _getData(Dom.id('search').value.trim(), datatable.last_created_at, datatable.limit, function(err, res) {
+        if(err) return console.log(err);
+        if(res && res.success) {
+          datatable.list = datatable.list.concat(res.data);
+          datatable.loadmore = res.pagination.loadmore;
+          datatable.last_created_at = res.pagination.last_created_at;
+          datatable.limit = res.pagination.limit;
+        }
+      });
+    }
+
+    // Export CSV
+    function _restructure(objData) {
+      var newdata = [];
+      newdata.push({
+        "No": "No",
+        "Time": "Time",
+        "Status": "Status",
+        "Endpoint": "Endpoint",
+        "Event ID": "Event ID",
+        "Event Type": "Event Type",
+        "Owner": "Owner",
+        "Payload": "Payload",
+        "Response": "Response"
+      });
+      for (var i=0; i<objData.length;i++) {
+        newdata.push({
+          "No": (i+1),
+          "Time": moment(objData[i].created_at).format('YYYY-MM-DD HH:mm:ss'),
+          "Status": objData[i].http_status,
+          "Endpoint": objData[i].endpoint,
+          "Event ID": objData[i].event_id,
+          "Event Type": objData[i].event_type,
+          "Owner": objData[i].event_owner,
+          "Payload": objData[i].event_data,
+          "Response": objData[i].http_response
+        });
+      }
+      return newdata;
+    }
+
+    function _convertToCSV(objArray) {
+      var array = typeof objArray != 'object' ? JSON.parse(objArray) : objArray;
+      var str = '';
+
+      for (var i = 0; i < array.length; i++) {
+        var line = '';
+        for (var index in array[i]) {
+          if (line != '') line += ',';
+          line += JSON.stringify(array[i][index]);
+        }
+        str += line + '\r\n';
+      }
+
+      return str;
+    }
+
+    function exportData() {
+      if(datatable.list.length > 0) {
+        _export_csv(datatable.list, 'Log_Webhook_' + urlQuery['key'] + '_' +moment(Date.now()).format('YYYY-MM-DD')+'.csv');
+      }
+    }
+
+    function _export_csv(objData, filename) {
+        var csv_string = _convertToCSV(_restructure(objData));
+        var link = document.createElement('a');
+        link.style.display = 'none';
+        link.setAttribute('target', '_blank');
+        link.setAttribute('href', 'data:text/csv;charset=utf-8,' + encodeURIComponent(csv_string));
+        link.setAttribute('download', filename);
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+    }
+
+    // on load
+    document.addEventListener('DOMContentLoaded', function () {
+      loadListener();
+    }, false);
+
+    function loadListener() {
+      // fill the table
+      reload();
+
+      Dom.addListener(Dom.id('search'), Dom.Event.ON_KEYUP, delay(function(e) {
+        reload();
+      },1000));
+
+    }
+  </script>
